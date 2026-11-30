@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('usertrainpivots', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('training_id')->constrained('trainings_table')->cascadeOnDelete();
+            $table->foreignId('training_id')->constrained('trainings')->cascadeOnDelete();
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
             $table->enum('status', ['enrolled', 'completed', 'failed', 'idling']);
             $table->timestamps();

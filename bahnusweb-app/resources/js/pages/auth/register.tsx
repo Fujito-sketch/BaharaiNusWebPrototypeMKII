@@ -8,10 +8,13 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import AuthLayout from '@/layouts/auth-layout';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 interface RegisterForm {
     name: string;
     email: string;
+    phonenumber: string;
+    role: string;
     password: string;
     password_confirmation: string;
 }
@@ -21,6 +24,8 @@ export default function Register() {
         name: '',
         email: '',
         password: '',
+        phonenumber: '',
+        role: '',
         password_confirmation: '',
     });
 
@@ -70,12 +75,47 @@ export default function Register() {
                     </div>
 
                     <div className="grid gap-2">
+                        <Label htmlFor="phonenumber">Phone Number</Label>
+                        <Input
+                            id="phonenumber"
+                            type="text"
+                            required
+                            autoFocus
+                            tabIndex={3}
+                            autoComplete="phonenumber"
+                            value={data.phonenumber}
+                            onChange={(e) => setData('phonenumber', e.target.value)}
+                            disabled={processing}
+                            placeholder="+6287786445492"
+                        />
+                        <InputError message={errors.phonenumber} className="mt-2" />
+                    </div>
+
+                    <div className="grid gap-2">
+                        <Label htmlFor="role">Role</Label>
+                        <Select
+                            required
+                            autoComplete="role"
+                            value={data.role}
+                            onValueChange={(value) => setData('role', value)}>
+                            <SelectTrigger id="role" tabIndex={4}>
+                                <SelectValue placeholder="Pilih kategori..." />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectItem value="pembeli">Pembeli</SelectItem>
+                                <SelectItem value="nelayan">Nelayan</SelectItem>
+                            </SelectContent>
+                        </Select>
+                        <InputError message={errors.role} className="mt-2" />
+                    </div>
+
+                    <div className="grid gap-2">
                         <Label htmlFor="password">Password</Label>
                         <Input
                             id="password"
                             type="password"
                             required
-                            tabIndex={3}
+                            tabIndex={5}
                             autoComplete="new-password"
                             value={data.password}
                             onChange={(e) => setData('password', e.target.value)}
@@ -91,7 +131,7 @@ export default function Register() {
                             id="password_confirmation"
                             type="password"
                             required
-                            tabIndex={4}
+                            tabIndex={6}
                             autoComplete="new-password"
                             value={data.password_confirmation}
                             onChange={(e) => setData('password_confirmation', e.target.value)}
