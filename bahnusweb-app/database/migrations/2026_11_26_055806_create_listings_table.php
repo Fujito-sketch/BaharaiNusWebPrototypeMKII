@@ -15,13 +15,15 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->foreignID('seller_id')->constrained('users')->cascadeOnDelete();
-            $table->foreignID('buyer_id')->constrained('users')->cascadeOnDelete();
+            $table->foreignID('buyer_id')->nullable()->constrained('users')->cascadeOnDelete();
             $table->string('fish_type');
             $table->integer('weight');
             $table->integer('price_per_kg');
             $table->date('collection_date');
             $table->string('payment_filepath');
             $table->string('payment_filename');
+            $table->string('proof_filepath')->nullable();
+            $table->string('proof_filename')->nullable();
             $table->string('location_name');
             $table->string('location_link');
             $table->enum('payment_status', ['unpaid', 'paid', 'cancelled']);

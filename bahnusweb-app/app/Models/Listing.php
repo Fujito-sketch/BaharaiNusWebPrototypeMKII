@@ -9,8 +9,9 @@ class Listing extends Model
 {
     protected $table = "listings";
 
-    protected $fillable = ['title', 'seller_id', 'buyer_id', 'fish_type', 'weight', 'price_per_kg', 'collection_date', 'payment_filepath'
-    , 'payment_filename', 'location_name', 'location_link', 'payment_status'];
+    protected $fillable = ['title', 'seller_id', 'buyer_id', 'fish_type', 'weight', 'price_per_kg', 
+    'collection_date', 'payment_filepath'
+    , 'payment_filename', 'proof_filepath', 'proof_filename', 'location_name', 'location_link', 'payment_status'];
     
     public function seller(): BelongsTo
     {

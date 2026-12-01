@@ -1,14 +1,12 @@
 import { Head, useForm } from '@inertiajs/react';
-import { LoaderCircle } from 'lucide-react';
-import { FormEventHandler } from 'react';
+import { Fish, LoaderCircle, ShoppingBag } from 'lucide-react';
+import { FormEventHandler, useState } from 'react';
 
 import InputError from '@/components/input-error';
 import TextLink from '@/components/text-link';
-import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import AuthLayout from '@/layouts/auth-layout';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { cn } from '@/lib/utils';
 
 interface RegisterForm {
     name: string;
@@ -19,15 +17,21 @@ interface RegisterForm {
     password_confirmation: string;
 }
 
+const roles = [
+    { value: 'nelayan', label: 'Nelayan', Icon: Fish },
+    { value: 'pembeli', label: 'Pembeli', Icon: ShoppingBag },
+];
+
 export default function Register() {
     const { data, setData, post, processing, errors, reset } = useForm<RegisterForm>({
         name: '',
         email: '',
-        password: '',
         phonenumber: '',
         role: '',
+        password: '',
         password_confirmation: '',
     });
+    const [acceptedTerms, setAcceptedTerms] = useState(false);
 
     const submit: FormEventHandler = (e) => {
         e.preventDefault();
@@ -37,123 +41,173 @@ export default function Register() {
     };
 
     return (
-        <AuthLayout title="Create an account" description="Enter your details below to create your account">
-            <Head title="Register" />
-            <form className="flex flex-col gap-6" onSubmit={submit}>
-                <div className="grid gap-6">
-                    <div className="grid gap-2">
-                        <Label htmlFor="name">Name</Label>
-                        <Input
-                            id="name"
-                            type="text"
-                            required
-                            autoFocus
-                            tabIndex={1}
-                            autoComplete="name"
-                            value={data.name}
-                            onChange={(e) => setData('name', e.target.value)}
-                            disabled={processing}
-                            placeholder="Full name"
-                        />
-                        <InputError message={errors.name} className="mt-2" />
+        <>
+            <Head title="Register">
+                <link rel="preconnect" href="https://fonts.googleapis.com" />
+                <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+                <link
+                    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Poppins:wght@600;700&display=swap"
+                    rel="stylesheet"
+                />
+            </Head>
+
+            <div className="auth-bg">
+                <img src="/images/logo.png" alt="Bahari Nusantara" className="auth-logo" />
+
+                <div className="auth-glass-card">
+                    <div className="text-center">
+                        <h1 className="auth-title">Create Your Account</h1>
+                        <p className="auth-subtitle">Masuk dan lanjutkan perjalananmu bersama komunitas bahari.</p>
                     </div>
 
-                    <div className="grid gap-2">
-                        <Label htmlFor="email">Email address</Label>
-                        <Input
-                            id="email"
-                            type="email"
-                            required
-                            tabIndex={2}
-                            autoComplete="email"
-                            value={data.email}
-                            onChange={(e) => setData('email', e.target.value)}
-                            disabled={processing}
-                            placeholder="email@example.com"
-                        />
-                        <InputError message={errors.email} />
-                    </div>
+                    <form className="mt-8 flex flex-col gap-4" onSubmit={submit}>
+                        <div className="grid gap-1.5">
+                            <Label htmlFor="name" className="auth-label">
+                                Full Name
+                            </Label>
+                            <Input
+                                id="name"
+                                type="text"
+                                required
+                                autoFocus
+                                tabIndex={1}
+                                autoComplete="name"
+                                value={data.name}
+                                onChange={(e) => setData('name', e.target.value)}
+                                disabled={processing}
+                                placeholder="Full name"
+                                className="glass-input"
+                            />
+                            <InputError message={errors.name} className="auth-error" />
+                        </div>
 
-                    <div className="grid gap-2">
-                        <Label htmlFor="phonenumber">Phone Number</Label>
-                        <Input
-                            id="phonenumber"
-                            type="text"
-                            required
-                            autoFocus
-                            tabIndex={3}
-                            autoComplete="phonenumber"
-                            value={data.phonenumber}
-                            onChange={(e) => setData('phonenumber', e.target.value)}
-                            disabled={processing}
-                            placeholder="+6287786445492"
-                        />
-                        <InputError message={errors.phonenumber} className="mt-2" />
-                    </div>
+                        <div className="grid gap-1.5">
+                            <Label htmlFor="email" className="auth-label">
+                                Email Address
+                            </Label>
+                            <Input
+                                id="email"
+                                type="email"
+                                required
+                                tabIndex={2}
+                                autoComplete="email"
+                                value={data.email}
+                                onChange={(e) => setData('email', e.target.value)}
+                                disabled={processing}
+                                placeholder="email@example.com"
+                                className="glass-input"
+                            />
+                            <InputError message={errors.email} className="auth-error" />
+                        </div>
 
-                    <div className="grid gap-2">
-                        <Label htmlFor="role">Role</Label>
-                        <Select
-                            required
-                            autoComplete="role"
-                            value={data.role}
-                            onValueChange={(value) => setData('role', value)}>
-                            <SelectTrigger id="role" tabIndex={4}>
-                                <SelectValue placeholder="Pilih kategori..." />
-                            </SelectTrigger>
-                            <SelectContent>
-                                <SelectItem value="pembeli">Pembeli</SelectItem>
-                                <SelectItem value="nelayan">Nelayan</SelectItem>
-                            </SelectContent>
-                        </Select>
-                        <InputError message={errors.role} className="mt-2" />
-                    </div>
+                        <div className="grid gap-1.5">
+                            <Label htmlFor="phonenumber" className="auth-label">
+                                Phone Number
+                            </Label>
+                            <Input
+                                id="phonenumber"
+                                type="tel"
+                                required
+                                tabIndex={3}
+                                autoComplete="tel"
+                                value={data.phonenumber}
+                                onChange={(e) => setData('phonenumber', e.target.value)}
+                                disabled={processing}
+                                placeholder="+6287786445492"
+                                className="glass-input"
+                            />
+                            <InputError message={errors.phonenumber} className="auth-error" />
+                        </div>
 
-                    <div className="grid gap-2">
-                        <Label htmlFor="password">Password</Label>
-                        <Input
-                            id="password"
-                            type="password"
-                            required
-                            tabIndex={5}
-                            autoComplete="new-password"
-                            value={data.password}
-                            onChange={(e) => setData('password', e.target.value)}
-                            disabled={processing}
-                            placeholder="Password"
-                        />
-                        <InputError message={errors.password} />
-                    </div>
+                        <div className="grid gap-1.5">
+                            <Label htmlFor="password" className="auth-label">
+                                Password
+                            </Label>
+                            <Input
+                                id="password"
+                                type="password"
+                                required
+                                tabIndex={4}
+                                autoComplete="new-password"
+                                value={data.password}
+                                onChange={(e) => setData('password', e.target.value)}
+                                disabled={processing}
+                                placeholder="Password"
+                                className="glass-input"
+                            />
+                            <InputError message={errors.password} className="auth-error" />
+                        </div>
 
-                    <div className="grid gap-2">
-                        <Label htmlFor="password_confirmation">Confirm password</Label>
-                        <Input
-                            id="password_confirmation"
-                            type="password"
-                            required
-                            tabIndex={6}
-                            autoComplete="new-password"
-                            value={data.password_confirmation}
-                            onChange={(e) => setData('password_confirmation', e.target.value)}
-                            disabled={processing}
-                            placeholder="Confirm password"
-                        />
-                        <InputError message={errors.password_confirmation} />
-                    </div>
+                        <div className="grid gap-1.5">
+                            <Label htmlFor="password_confirmation" className="auth-label">
+                                Confirm Password
+                            </Label>
+                            <Input
+                                id="password_confirmation"
+                                type="password"
+                                required
+                                tabIndex={5}
+                                autoComplete="new-password"
+                                value={data.password_confirmation}
+                                onChange={(e) => setData('password_confirmation', e.target.value)}
+                                disabled={processing}
+                                placeholder="Confirm password"
+                                className="glass-input"
+                            />
+                            <InputError message={errors.password_confirmation} className="auth-error" />
+                        </div>
 
-                    <Button type="submit" className="mt-2 w-full" tabIndex={5} disabled={processing}>
-                        {processing && <LoaderCircle className="h-4 w-4 animate-spin" />}
-                        Create account
-                    </Button>
+                        {/* Role picker: two toggle buttons instead of a dropdown */}
+                        <div className="grid gap-1.5">
+                            <div role="radiogroup" aria-label="Role" className="mt-1 grid grid-cols-2 gap-4">
+                                {roles.map(({ value, label, Icon }) => (
+                                    <button
+                                        key={value}
+                                        type="button"
+                                        role="radio"
+                                        aria-checked={data.role === value}
+                                        tabIndex={6}
+                                        disabled={processing}
+                                        onClick={() => setData('role', value)}
+                                        className={cn('role-option', data.role === value && 'role-option-active')}
+                                    >
+                                        <Icon className="h-4 w-4" aria-hidden="true" />
+                                        {label}
+                                    </button>
+                                ))}
+                            </div>
+                            <InputError message={errors.role} className="auth-error text-center" />
+                        </div>
+
+                        <label className="auth-terms">
+                            <input
+                                type="checkbox"
+                                checked={acceptedTerms}
+                                onChange={(e) => setAcceptedTerms(e.target.checked)}
+                                tabIndex={7}
+                            />
+                            <span>Accept our Terms &amp; Conditions</span>
+                        </label>
+
+                        <button
+                            type="submit"
+                            className="btn-journey"
+                            tabIndex={8}
+                            disabled={processing || !acceptedTerms || !data.role}
+                        >
+                            {processing && <LoaderCircle className="h-4 w-4 animate-spin" />}
+                            Begin Your Journey!
+                        </button>
+
+                        <p className="auth-footer-text">
+                            Already have an account?{' '}
+                            <TextLink href={route('login')} tabIndex={9} className="auth-link">
+                                Log in
+                            </TextLink>
+                        </p>
+                    </form>
                 </div>
-
-                <div className="text-muted-foreground text-center text-sm">
-                    Already have an account?{' '}
-                    <TextLink href={route('login')} tabIndex={6}>
-                        Log in
-                    </TextLink>
-                </div>
-            </form>
-        </AuthLayout>
+            </div>
+        </>
     );
 }

@@ -148,8 +148,16 @@
     --sidebar-ring: hsl(217.2, 91.2%, 59.8%);
 }
 
-.bg-dark-ocean {
-    background-color: rgb(0, 54, 71)
+.background-primary {
+    background-color: rgb(255, 255, 255);
+}
+
+.background-secondary {
+    background-color: rgb(0 54 71);
+}
+
+.button-primary {
+    background-color: rgb(56 120 139);
 }
 
 @layer base {
@@ -160,4 +168,244 @@
     body {
         @apply bg-background text-foreground;
     }
+}
+
+/* ==========================================================
+   Register page (Bahari Nusantara)
+   Append this to resources/css/app.css.
+
+   These rules are intentionally NOT inside @layer, so they win
+   over the utility classes baked into <Input /> (border, bg,
+   rounded-md, h-9, etc.) without needing !important.
+   ========================================================== */
+
+/* ---------- Page background ---------- */
+.auth-bg {
+    position: relative;
+    display: flex;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+    padding: 6rem 1rem 2rem;
+    background-image: url('/images/auth-bg.jpg');
+    /* put your boat photo in public/images/ */
+    background-size: cover;
+    background-position: center;
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+.auth-logo {
+    position: absolute;
+    top: 1.5rem;
+    left: 1.5rem;
+    height: 3.5rem;
+    width: auto;
+}
+
+@media (min-width: 1024px) {
+    .auth-bg {
+        justify-content: flex-end;
+        padding: 2rem 8% 2rem 2rem;
+    }
+
+    .auth-logo {
+        top: 2rem;
+        left: 3rem;
+        height: 4.5rem;
+    }
+}
+
+/* ---------- Glass card ---------- */
+.auth-glass-card {
+    width: 100%;
+    max-width: 28rem;
+    padding: 2.5rem 2.5rem 2rem;
+    color: #fff;
+    background: rgba(8, 62, 82, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 1.5rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+@media (max-width: 480px) {
+    .auth-glass-card {
+        padding: 2rem 1.5rem 1.5rem;
+    }
+}
+
+.auth-title {
+    font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #fff;
+}
+
+.auth-subtitle {
+    margin-top: 0.75rem;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* ---------- Labels, inputs, errors ---------- */
+.auth-label {
+    padding-left: 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: #fff;
+}
+
+.glass-input {
+    height: 2.75rem;
+    padding: 0 1.25rem;
+    font-size: 0.8rem;
+    color: #fff;
+    background-color: rgba(255, 255, 255, 0.12);
+    border: 1px solid transparent;
+    border-radius: 9999px;
+    box-shadow: none;
+    transition: background-color 150ms, border-color 150ms, box-shadow 150ms;
+}
+
+.glass-input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.glass-input:hover:not(:disabled) {
+    background-color: rgba(255, 255, 255, 0.16);
+}
+
+.glass-input:focus-visible {
+    outline: none;
+    background-color: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+}
+
+/* Keep browser autofill from painting a white box over the glass look */
+.glass-input:-webkit-autofill,
+.glass-input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #fff;
+    caret-color: #fff;
+    transition: background-color 9999s ease-in-out 0s;
+    box-shadow: 0 0 0 1000px rgba(20, 80, 100, 1) inset;
+}
+
+.auth-error {
+    padding-left: 0.5rem;
+    color: #fecaca;
+    /* readable on dark teal */
+}
+
+/* ---------- Role toggle buttons ---------- */
+.role-option {
+    display: inline-flex;
+    height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: #fff;
+    background-color: rgba(12, 90, 115, 0.9);
+    border: 1.5px solid rgba(255, 255, 255, 0.4);
+    border-radius: 0.75rem;
+    cursor: pointer;
+    transition: background-color 150ms, border-color 150ms, transform 150ms;
+}
+
+.role-option:hover:not(:disabled) {
+    background-color: rgba(20, 110, 138, 0.95);
+    border-color: rgba(255, 255, 255, 0.7);
+}
+
+.role-option:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+.role-option:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.role-option-active {
+    background-color: #fff;
+    color: #0b4a60;
+    border-color: #fff;
+    font-weight: 600;
+}
+
+.role-option-active:hover:not(:disabled) {
+    background-color: #fff;
+    border-color: #fff;
+}
+
+/* ---------- Terms checkbox ---------- */
+.auth-terms {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-left: 0.25rem;
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.9);
+    cursor: pointer;
+}
+
+.auth-terms input[type='checkbox'] {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+    accent-color: #fff;
+    cursor: pointer;
+}
+
+/* ---------- Submit button ---------- */
+.btn-journey {
+    display: inline-flex;
+    height: 3rem;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #000;
+    background-color: #fff;
+    border-radius: 9999px;
+    transition: background-color 150ms, transform 150ms, opacity 150ms;
+}
+
+.btn-journey:hover:not(:disabled) {
+    background-color: #e6f4f8;
+}
+
+.btn-journey:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.btn-journey:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+.btn-journey:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* ---------- Footer ---------- */
+.auth-footer-text {
+    text-align: center;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.auth-link {
+    color: #fff;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
