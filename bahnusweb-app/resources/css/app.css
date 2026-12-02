@@ -187,7 +187,7 @@
     align-items: center;
     justify-content: center;
     padding: 6rem 1rem 2rem;
-    background-image: url('/images/auth-bg.jpg');
+    background-image: url('/images/bgtypeB.webp');
     /* put your boat photo in public/images/ */
     background-size: cover;
     background-position: center;
@@ -408,4 +408,734 @@
     font-weight: 600;
     text-decoration: underline;
     text-underline-offset: 4px;
+}
+
+/* ==========================================================
+   Landing page (Bahari Nusantara)
+   Append to resources/css/app.css.
+   Kept outside @layer so these rules win over Tailwind utilities.
+   Place the photo at public/images/bgtypeA.webp
+   ========================================================== */
+
+.landing-page {
+    position: relative;
+    background: #fff;
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ---------- Floating navbar ---------- */
+.landing-nav {
+    position: absolute;
+    top: 1.5rem;
+    left: 1.5rem;
+    right: 1.5rem;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 0.5rem 1.5rem;
+    background: #fff;
+    border: 2px solid #2a7a91;
+    border-radius: 1rem;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+.landing-nav-logo {
+    height: 2.75rem;
+    width: auto;
+}
+
+.landing-nav-links {
+    display: none;
+    align-items: center;
+    gap: 3rem;
+    margin-left: auto;
+    margin-right: 3rem;
+}
+
+.landing-nav-link {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #17617a;
+    transition: color 150ms;
+}
+
+.landing-nav-link:hover {
+    color: #0b3f52;
+}
+
+.landing-nav-link:focus-visible {
+    outline: 2px solid #17617a;
+    outline-offset: 4px;
+    border-radius: 0.25rem;
+}
+
+.landing-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-left: auto;
+}
+
+@media (min-width: 768px) {
+    .landing-nav-links {
+        display: flex;
+    }
+
+    .landing-nav-actions {
+        margin-left: 0;
+    }
+}
+
+.btn-nav-outline,
+.btn-nav-solid {
+    display: inline-flex;
+    height: 2.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0 1.1rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    border-radius: 9999px;
+    white-space: nowrap;
+    transition: background-color 150ms, color 150ms;
+}
+
+.btn-nav-outline {
+    color: #17617a;
+    background: #fff;
+    border: 1.5px solid #17617a;
+}
+
+.btn-nav-outline:hover {
+    background: #e8f3f6;
+}
+
+.btn-nav-solid {
+    color: #fff;
+    background: #0f5a73;
+    border: 1.5px solid #0f5a73;
+}
+
+.btn-nav-solid:hover {
+    background: #0b4559;
+}
+
+.btn-nav-outline:focus-visible,
+.btn-nav-solid:focus-visible {
+    outline: 2px solid #17617a;
+    outline-offset: 3px;
+}
+
+/* ---------- Hero ---------- */
+.landing-hero {
+    position: relative;
+    display: flex;
+    min-height: 100vh;
+    align-items: center;
+    background-image: url('/images/bgtypeA.webp');
+    background-size: cover;
+    background-position: center bottom;
+}
+
+/* Fades the photo into the white page below */
+.landing-hero::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 22%;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff);
+    pointer-events: none;
+}
+
+.landing-hero-content {
+    position: relative;
+    z-index: 10;
+    padding: 6rem 1.5rem 0 2.5rem;
+    max-width: 40rem;
+}
+
+.landing-hero-title {
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.landing-hero-subtitle {
+    margin-top: 0.5rem;
+    font-size: clamp(1rem, 2.2vw, 1.25rem);
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.95);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* ==========================================================
+   Dashboard (Bahari Nusantara)
+   Append to resources/css/app.css.
+   Kept outside @layer so these rules win over Tailwind utilities.
+   ========================================================== */
+
+.dash-page {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background: #fff;
+    /* solid white page */
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ---------- Shared card (same teal as the register glass card) ---------- */
+.dash-card {
+    color: #fff;
+    background: rgba(8, 62, 82, 0.96);
+    /* slightly more opaque than the register card: no photo behind it here */
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 1.5rem;
+    box-shadow: 0 12px 30px rgba(8, 62, 82, 0.25);
+}
+
+/* ---------- Top segment ---------- */
+.dash-header {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1rem 1.5rem;
+}
+
+/* The logo has dark text, so it sits on a white chip */
+.dash-logo-chip {
+    display: flex;
+    align-items: center;
+    padding: 0.4rem 1rem;
+    background: #fff;
+    border-radius: 9999px;
+}
+
+.dash-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #fff;
+}
+
+/* ---------- 3-column row ---------- */
+.dash-layout {
+    display: grid;
+    flex: 1;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+    .dash-layout {
+        grid-template-columns: 14rem minmax(0, 1fr) 16rem;
+        align-items: stretch;
+    }
+}
+
+/* ---------- Side nav ---------- */
+.dash-sidebar {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 1.25rem;
+}
+
+.dash-nav-btn {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.7rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-align: left;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
+    border-radius: 0.75rem;
+    cursor: pointer;
+    transition: background-color 150ms, border-color 150ms;
+}
+
+.dash-nav-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+.dash-nav-btn:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+.dash-nav-btn-logout {
+    color: #0b4a60;
+    background: #fff;
+    border-color: #fff;
+    font-weight: 600;
+}
+
+.dash-nav-btn-logout:hover {
+    background: #e6f4f8;
+    border-color: #e6f4f8;
+}
+
+/* ---------- Main column ---------- */
+.dash-main {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.dash-section {
+    padding: 1.5rem;
+}
+
+.dash-section-title {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.dash-balance {
+    margin-top: 0.5rem;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: #fff;
+}
+
+/* ---------- Transactions table ---------- */
+.dash-table {
+    width: 100%;
+    min-width: 28rem;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.dash-table th {
+    padding: 0.6rem 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-align: left;
+    color: rgba(255, 255, 255, 0.7);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.dash-table td {
+    padding: 0.8rem 0.75rem;
+    color: #fff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.dash-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.dash-table tbody tr:hover td {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.dash-table .text-right {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Weather ---------- */
+.dash-weather {
+    padding: 1.5rem;
+}
+
+.dash-weather-condition {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    font-size: 1.75rem;
+    font-weight: 700;
+}
+
+.dash-weather-stats {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.dash-weather-stats>div {
+    padding: 0.9rem 1rem;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 0.75rem;
+}
+
+.dash-weather-stats dt {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.dash-weather-stats dd {
+    margin-top: 0.25rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+/* ==========================================================
+   Market page additions (Bahari Nusantara)
+   Append to resources/css/app.css, AFTER dashboard-additions.css
+   (it reuses the .dash-* classes from that file).
+   ========================================================== */
+
+/* Two columns instead of three: the old weather column is now part of the main area */
+@media (min-width: 1024px) {
+    .dash-layout.dash-layout-wide {
+        grid-template-columns: 14rem minmax(0, 1fr);
+    }
+}
+
+/* Let the table card stretch to fill the remaining height */
+.dash-section-grow {
+    flex: 1;
+}
+
+/* Highlights the page you're currently on in the side nav */
+.dash-nav-btn-active {
+    background: rgba(255, 255, 255, 0.22);
+    border-color: rgba(255, 255, 255, 0.7);
+    font-weight: 600;
+}
+
+/* Buy button inside the table */
+.btn-buy {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 1rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #0b4a60;
+    background: #fff;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: background-color 150ms, transform 150ms;
+}
+
+.btn-buy:hover {
+    background: #e6f4f8;
+}
+
+.btn-buy:active {
+    transform: scale(0.97);
+}
+
+.btn-buy:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+/* ==========================================================
+   Profile page additions (Bahari Nusantara)
+   Append to resources/css/app.css, AFTER register-additions.css,
+   dashboard-additions.css and market-additions.css.
+   Reuses: .dash-*, .glass-input, .auth-label, .auth-error,
+           .dash-nav-btn-active (from market-additions.css).
+   ========================================================== */
+
+.profile-form {
+    margin-top: 1.5rem;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .profile-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Read-only fields look "locked" compared to editable ones */
+.glass-input[readonly] {
+    color: rgba(255, 255, 255, 0.75);
+    background-color: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.15);
+    cursor: default;
+}
+
+.glass-input[readonly]:focus-visible {
+    background-color: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.profile-password-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.profile-password-row .glass-input {
+    flex: 1;
+}
+
+.profile-link {
+    flex-shrink: 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.profile-link:hover {
+    color: #cfeaf2;
+}
+
+.profile-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.btn-save {
+    display: inline-flex;
+    height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0 2rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #0b4a60;
+    background-color: #fff;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: background-color 150ms, transform 150ms, opacity 150ms;
+}
+
+.btn-save:hover:not(:disabled) {
+    background-color: #e6f4f8;
+}
+
+.btn-save:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.btn-save:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+.btn-save:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.profile-saved {
+    font-size: 0.85rem;
+    color: #bbf7d0;
+}
+
+/* ==========================================================
+   Create-listing page additions (Bahari Nusantara)
+   Append to resources/css/app.css, AFTER profile-additions.css.
+   Reuses: .profile-form, .profile-grid, .profile-actions, .btn-save,
+           .glass-input, .auth-label, .auth-error, .dash-*.
+   ========================================================== */
+
+/* Date picker icon + popup match the dark glass look */
+.glass-input[type='date'] {
+    color-scheme: dark;
+}
+
+/* Hide number spinners so the pill inputs stay clean */
+.glass-input[type='number'] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.glass-input[type='number']::-webkit-outer-spin-button,
+.glass-input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* File input: style the native "Choose file" button as a small white pill */
+.glass-file {
+    display: flex;
+    align-items: center;
+    padding: 0.4rem 0.5rem 0 0.4rem;
+    cursor: pointer;
+}
+
+.glass-file::file-selector-button {
+    height: 1.9rem;
+    margin-right: 0.9rem;
+    padding: 0 1rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #0b4a60;
+    background: #fff;
+    border: 0;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: background-color 150ms;
+}
+
+.glass-file::file-selector-button:hover {
+    background: #e6f4f8;
+}
+
+/* Live total under the price fields */
+.listing-total {
+    padding-left: 0.5rem;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.listing-total strong {
+    color: #fff;
+    font-weight: 600;
+}
+
+/* ==========================================================
+   Trip report page additions (Bahari Nusantara)
+   Append to resources/css/app.css, AFTER profile-additions.css.
+   Reuses: .profile-form, .profile-actions, .btn-save, .auth-label,
+           .auth-error, .dash-*.
+   ========================================================== */
+
+.point-hint {
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.point-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+}
+
+/* ---------- Radio groups ---------- */
+.point-group {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.point-legend {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    margin-bottom: 0.6rem;
+}
+
+.point-current {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.point-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.point-option {
+    position: relative;
+    cursor: pointer;
+}
+
+/* Real radio stays in the DOM for keyboard + screen readers, just not visible */
+.point-option input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.point-option span {
+    display: inline-flex;
+    min-width: 2.75rem;
+    height: 2.25rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.75rem;
+    font-size: 0.85rem;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 9999px;
+    transition: background-color 150ms, color 150ms, border-color 150ms;
+}
+
+.point-option:hover span {
+    background: rgba(255, 255, 255, 0.22);
+}
+
+.point-option input:checked+span {
+    color: #0b4a60;
+    font-weight: 600;
+    background: #fff;
+    border-color: #fff;
+}
+
+.point-option input:focus-visible+span {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+/* ---------- Comment textarea ---------- */
+.glass-textarea {
+    width: 100%;
+    min-height: 8rem;
+    padding: 0.9rem 1.25rem;
+    font-family: inherit;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: #fff;
+    background-color: rgba(255, 255, 255, 0.12);
+    border: 1px solid transparent;
+    border-radius: 1.25rem;
+    resize: vertical;
+    transition: background-color 150ms, border-color 150ms, box-shadow 150ms;
+}
+
+.glass-textarea::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.glass-textarea:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+}
+
+.glass-textarea:focus-visible {
+    outline: none;
+    background-color: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
 }

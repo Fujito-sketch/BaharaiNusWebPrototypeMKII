@@ -39,7 +39,7 @@ class SellController extends Controller
         ]);
     
         
-        return to_route('dashboard');
+        return to_route('listings');
         
     }
 

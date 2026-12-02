@@ -1,35 +1,175 @@
-import { PlaceholderPattern } from '@/components/ui/placeholder-pattern';
-import AppLayout from '@/layouts/app-layout';
-import { type BreadcrumbItem } from '@/types';
-import { Head } from '@inertiajs/react';
+import { Head, Link, router, usePage } from '@inertiajs/react';
+import { Droplets, LogOut, Package, Store, Sun, Thermometer, User, PlusSquare, FrownIcon } from 'lucide-react';
 
-const breadcrumbs: BreadcrumbItem[] = [
-    {
-        title: 'Dashboard',
-        href: '/dashboard',
-    },
+import { type SharedData } from '@/types';
+
+// ---- Hardcoded placeholder data (replace with props from your controller) ----
+const accountBalance = 12500000;
+
+const weather = {
+    temperature: 29,
+    humidity: 78,
+    condition: 'Sunny',
+};
+
+const transactions = [
+    { id: 1, username: 'andi_nelayan', date: '2026-11-28', price: 450000 },
+    { id: 2, username: 'siti_pembeli', date: '2026-11-25', price: 1200000 },
+    { id: 3, username: 'budi_laut', date: '2026-11-21', price: 875000 },
+    { id: 4, username: 'rina_market', date: '2026-11-17', price: 230000 },
+    { id: 5, username: 'joko_bahari', date: '2026-11-12', price: 2150000 },
 ];
 
+const rupiah = new Intl.NumberFormat('id-ID', {
+    style: 'currency',
+    currency: 'IDR',
+    maximumFractionDigits: 0,
+});
+
+const formatDate = (iso: string) =>
+    new Date(iso).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+
 export default function Dashboard() {
+    const { auth } = usePage<SharedData>().props;
+
     return (
-        <AppLayout breadcrumbs={breadcrumbs}>
-            <Head title="Dashboard" />
-            <div className="flex h-full flex-1 flex-col gap-4 rounded-xl p-4">
-                <div className="grid auto-rows-min gap-4 md:grid-cols-3">
-                    <div className="border-sidebar-border/70 dark:border-sidebar-border relative aspect-video overflow-hidden rounded-xl border">
-                        <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
+        <>
+            <Head title="Dashboard">
+                <link rel="preconnect" href="https://fonts.googleapis.com" />
+                <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+                <link
+                    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+                    rel="stylesheet"
+                />
+            </Head>
+
+            <div className="dash-page">
+                {/* Top segment */}
+                <header className="dash-card dash-header">
+                    <div className="dash-logo-chip">
+                        <img src="/images/logo.png" alt="Bahari Nusantara" className="h-15 p-0 w-auto" />
                     </div>
-                    <div className="border-sidebar-border/70 dark:border-sidebar-border relative aspect-video overflow-hidden rounded-xl border">
-                        <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
-                    </div>
-                    <div className="border-sidebar-border/70 dark:border-sidebar-border relative aspect-video overflow-hidden rounded-xl border">
-                        <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
-                    </div>
-                </div>
-                <div className="border-sidebar-border/70 dark:border-sidebar-border relative min-h-[100vh] flex-1 rounded-xl border md:min-h-min">
-                    <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
+                    <h1 className="dash-title">Hello, {auth?.user?.name ?? 'there'}!</h1>
+                </header>
+
+                {/* Three horizontal segments */}
+                <div className="dash-layout">
+                    {/* Side nav */}
+                    <aside className="dash-card dash-sidebar">
+                        <nav className="flex flex-col gap-2" aria-label="Dashboard">
+                            {/* TODO: placeholders, point these at real routes */}
+                            <Link href={route('profile')} className="dash-nav-btn">
+                                <User className="h-4 w-4" aria-hidden="true" />
+                                Profile
+                            </Link>
+                            <Link href={route('listings')} className="dash-nav-btn">
+                                <Store className="h-4 w-4" aria-hidden="true" />
+                                Market
+                            </Link>
+                            {(auth.user.role == 'nelayan') &&
+                                (<>
+                                    <Link href={route('my_listings')} className="dash-nav-btn">
+                                        <Package className="h-4 w-4" aria-hidden="true" />
+                                        My Listings
+                                    </Link>
+                                    <Link href={route('createlist')} className="dash-nav-btn">
+                                        <PlusSquare className="h-4 w-4" aria-hidden="true" />
+                                        Create Listing
+                                    </Link>
+                                    <Link href={route('complaint')} className="dash-nav-btn">
+                                        <FrownIcon className="h-4 w-4" aria-hidden="true" />
+                                        Complaint
+                                    </Link>
+                                </>
+                                )
+                            }
+                            <Link href="#" className="dash-nav-btn dash-nav-btn-active">
+                                <Package className="h-4 w-4" aria-hidden="true" />
+                                Dashboard
+                            </Link>
+                        </nav>
+
+                        {/* Same logout behaviour as the starter kit's user menu */}
+                        <Link
+                            className="dash-nav-btn dash-nav-btn-logout"
+                            method="post"
+                            href={route('logout')}
+                            as="button"
+                            onClick={() => router.flushAll()}
+                        >
+                            <LogOut className="h-4 w-4" aria-hidden="true" />
+                            Log Out
+                        </Link>
+                    </aside>
+
+                    {/* Main: balance + transactions */}
+                    <main className="dash-main">
+                        <section className="dash-card dash-section" aria-labelledby="balance-heading">
+                            <h2 id="balance-heading" className="dash-section-title">
+                                Account Balance
+                            </h2>
+                            <p className="dash-balance">{rupiah.format(auth?.user?.balance ?? 'cash idfk')}</p>
+                        </section>
+
+                        <section className="dash-card dash-section" aria-labelledby="transactions-heading">
+                            <h2 id="transactions-heading" className="dash-section-title">
+                                Past Transactions
+                            </h2>
+                            <div className="mt-4 overflow-x-auto">
+                                <table className="dash-table">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Username</th>
+                                            <th scope="col">Date</th>
+                                            <th scope="col">
+                                                Price
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {transactions.map((t) => (
+                                            <tr key={t.id}>
+                                                <td>{t.username}</td>
+                                                <td>
+                                                    <time dateTime={t.date}>{formatDate(t.date)}</time>
+                                                </td>
+                                                <td>{rupiah.format(t.price)}</td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+                    </main>
+
+                    {/* Weather */}
+                    <aside className="dash-card dash-weather" aria-labelledby="weather-heading">
+                        <h2 id="weather-heading" className="dash-section-title">
+                            Weather
+                        </h2>
+                        <div className="dash-weather-condition">
+                            <Sun className="h-10 w-10" aria-hidden="true" />
+                            <span>{weather.condition}</span>
+                        </div>
+                        <dl className="dash-weather-stats">
+                            <div>
+                                <dt>
+                                    <Thermometer className="h-4 w-4" aria-hidden="true" />
+                                    Temperature
+                                </dt>
+                                <dd>{weather.temperature}°C</dd>
+                            </div>
+                            <div>
+                                <dt>
+                                    <Droplets className="h-4 w-4" aria-hidden="true" />
+                                    Humidity
+                                </dt>
+                                <dd>{weather.humidity}%</dd>
+                            </div>
+                        </dl>
+                    </aside>
                 </div>
             </div>
-        </AppLayout>
+        </>
     );
 }
