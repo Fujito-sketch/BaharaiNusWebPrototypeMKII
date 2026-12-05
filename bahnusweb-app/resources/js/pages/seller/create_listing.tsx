@@ -15,7 +15,7 @@ const rupiah = new Intl.NumberFormat('id-ID', {
 export default function CreateListing() {
     // `payment_file` is the uploaded File; on the server you'd store it and fill
     // payment_filepath / payment_filename from it.
-    const { data, setData, errors } = useForm({
+    const { data, setData, errors, post } = useForm({
         title: '',
         fish_type: '',
         weight: '',
