@@ -7,10 +7,7 @@ use App\Models\User;
 
 class ProfileController extends Controller
 {   
-    public function BeliIkan(Request $request){
-        dd($request->nama); 
-        dd($request->password);
-    }
+    
     public function updateProfile(Request $request, string $id){
         $new_email = $request->email;
         $new_contact = $request->contact;
