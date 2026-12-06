@@ -6,6 +6,9 @@ import InputError from '@/components/input-error';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 
+import { usePage } from '@inertiajs/react';
+import { type SharedData } from '@/types';
+
 const rupiah = new Intl.NumberFormat('id-ID', {
     style: 'currency',
     currency: 'IDR',
@@ -13,9 +16,11 @@ const rupiah = new Intl.NumberFormat('id-ID', {
 });
 
 export default function CreateListing() {
+    const { auth } = usePage<SharedData>().props;
     // `payment_file` is the uploaded File; on the server you'd store it and fill
     // payment_filepath / payment_filename from it.
     const { data, setData, errors, post } = useForm({
+        seller_id: auth.user.id,
         title: '',
         fish_type: '',
         weight: '',

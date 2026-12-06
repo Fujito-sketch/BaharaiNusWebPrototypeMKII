@@ -39,7 +39,7 @@ Route::middleware(['auth'])->group(function () {
         return Inertia::render('seller/complaintform');
     })->name('complaint');
 
-    Route::get('createlist', [SellController::class, 'createListing'])->name('newlist');
+    Route::post('createlist', [SellController::class, 'createListing'])->name('newlist');
 });
 
 require __DIR__.'/settings.php';
