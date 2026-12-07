@@ -13,6 +13,7 @@ import {
     Save,
     Shield,
     Trash2,
+    UserCheck,
     Users,
 } from 'lucide-react';
 import { FormEventHandler, useState } from 'react';
@@ -21,13 +22,13 @@ import InputError from '@/components/input-error';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 
-type ModelKey = 'users' | 'listings' | 'complaints' | 'trainings' | 'readingmats';
+type ModelKey = 'users' | 'listings' | 'complaints' | 'trainings' | 'readingmats' | 'team_members';
 type RecordRow = Record<string, string | number | null | undefined>;
 
 type FieldConfig = {
     name: string;
     label: string;
-    type: 'text' | 'email' | 'number' | 'date' | 'password' | 'select' | 'textarea';
+    type: 'text' | 'email' | 'number' | 'date' | 'password' | 'select' | 'textarea' | 'file';
     required?: boolean;
     nullable?: boolean;
     options?: string[];
@@ -156,6 +157,48 @@ const MODEL_CONFIGS: ModelConfig[] = [
             { name: 'extra_links', label: 'Link Tambahan', type: 'textarea', required: true },
         ],
     },
+    {
+        key: 'team_members',
+        label: 'Team (About Us)',
+        Icon: UserCheck,
+        summaryColumns: [
+            { key: 'id', label: 'ID' },
+            { key: 'name', label: 'Nama' },
+            { key: 'role_title', label: 'Peran' },
+            { key: 'short_info', label: 'Info Singkat' },
+        ],
+        fields: [
+            { name: 'name', label: 'Nama Lengkap', type: 'text', required: true },
+            {
+                name: 'role_title',
+                label: 'Peran / Jabatan',
+                type: 'text',
+                nullable: true,
+                placeholder: 'Contoh: Frontend Developer',
+            },
+            {
+                name: 'short_info',
+                label: 'Info Singkat (Di Bawah Foto)',
+                type: 'text',
+                nullable: true,
+                placeholder: 'Contoh: NIM / Kelas / Divisi',
+            },
+            {
+                name: 'photo',
+                label: 'Foto Anggota (JPG/PNG/WebP)',
+                type: 'file',
+                nullable: true,
+                editHint: 'Biarkan kosong jika tidak ingin mengganti foto',
+            },
+            {
+                name: 'bio',
+                label: 'Deskripsi Personal (Halaman Detail)',
+                type: 'textarea',
+                nullable: true,
+                placeholder: 'Tulis deskripsi singkat tentang anggota tim ini...',
+            },
+        ],
+    },
 ];
 
 type AdminDashboardProps = {
@@ -166,7 +209,7 @@ type AdminDashboardProps = {
 function buildInitialValues(config: ModelConfig, record?: RecordRow): Record<string, string> {
     const values: Record<string, string> = {};
     for (const field of config.fields) {
-        if (field.type === 'password') {
+        if (field.type === 'password' || field.type === 'file') {
             values[field.name] = '';
         } else if (record && record[field.name] !== null && record[field.name] !== undefined) {
             values[field.name] = String(record[field.name]);
@@ -185,6 +228,8 @@ export default function AdminDashboard({ adminUsername, datasets }: AdminDashboa
     const [mode, setMode] = useState<'table' | 'create' | 'edit'>('table');
     const [editingId, setEditingId] = useState<number | string | null>(null);
     const [formValues, setFormValues] = useState<Record<string, string>>({});
+    const [fileValues, setFileValues] = useState<Record<string, File | null>>({});
+    const [currentPhotoPreview, setCurrentPhotoPreview] = useState<string | null>(null);
     const [submitting, setSubmitting] = useState(false);
 
     const currentConfig = MODEL_CONFIGS.find((m) => m.key === activeModel) ?? MODEL_CONFIGS[0];
@@ -196,23 +241,31 @@ export default function AdminDashboard({ adminUsername, datasets }: AdminDashboa
         setMode('table');
         setEditingId(null);
         setFormValues({});
+        setFileValues({});
+        setCurrentPhotoPreview(null);
     };
 
     const openCreateForm = () => {
         setEditingId(null);
         setFormValues(buildInitialValues(currentConfig));
+        setFileValues({});
+        setCurrentPhotoPreview(null);
         setMode('create');
     };
 
     const openEditForm = (row: RecordRow) => {
         setEditingId(row.id ?? null);
         setFormValues(buildInitialValues(currentConfig, row));
+        setFileValues({});
+        setCurrentPhotoPreview(typeof row.photo_path === 'string' ? row.photo_path : null);
         setMode('edit');
     };
 
     const backToTable = () => {
         setMode('table');
         setEditingId(null);
+        setFileValues({});
+        setCurrentPhotoPreview(null);
     };
 
     const handleDelete = (row: RecordRow) => {
@@ -229,6 +282,50 @@ export default function AdminDashboard({ adminUsername, datasets }: AdminDashboa
         e.preventDefault();
         setSubmitting(true);
 
+        const hasFileField = currentConfig.fields.some((f) => f.type === 'file');
+
+        const options = {
+            preserveScroll: true,
+            onSuccess: () => {
+                setMode('table');
+                setEditingId(null);
+                setFileValues({});
+                setCurrentPhotoPreview(null);
+            },
+            onFinish: () => setSubmitting(false),
+        };
+
+        if (hasFileField) {
+            const formPayload: Record<string, string | File | null> = {};
+            for (const field of currentConfig.fields) {
+                if (field.type === 'file') {
+                    const selectedFile = fileValues[field.name];
+                    if (selectedFile) {
+                        formPayload[field.name] = selectedFile;
+                    }
+                } else {
+                    const raw = formValues[field.name] ?? '';
+                    formPayload[field.name] = field.nullable && raw.trim() === '' ? '' : raw;
+                }
+            }
+
+            if (mode === 'create') {
+                router.post(route('admin.store', { model: activeModel }), formPayload, {
+                    ...options,
+                    forceFormData: true,
+                });
+            } else if (mode === 'edit' && editingId !== null) {
+                router.post(
+                    route('admin.update', { model: activeModel, id: editingId }),
+                    { ...formPayload, _method: 'put' },
+                    { ...options, forceFormData: true },
+                );
+            } else {
+                setSubmitting(false);
+            }
+            return;
+        }
+
         const payload: Record<string, string | null> = {};
         for (const field of currentConfig.fields) {
             const raw = formValues[field.name] ?? '';
@@ -239,15 +336,6 @@ export default function AdminDashboard({ adminUsername, datasets }: AdminDashboa
             }
         }
 
-        const options = {
-            preserveScroll: true,
-            onSuccess: () => {
-                setMode('table');
-                setEditingId(null);
-            },
-            onFinish: () => setSubmitting(false),
-        };
-
         if (mode === 'create') {
             router.post(route('admin.store', { model: activeModel }), payload, options);
         } else if (mode === 'edit' && editingId !== null) {
@@ -256,6 +344,8 @@ export default function AdminDashboard({ adminUsername, datasets }: AdminDashboa
             setSubmitting(false);
         }
     };
+
+
 
     const formatCell = (val: string | number | null | undefined) => {
         if (val === null || val === undefined || val === '') return '-';
@@ -484,6 +574,34 @@ export default function AdminDashboard({ adminUsername, datasets }: AdminDashboa
                                                                 disabled={submitting}
                                                                 className="glass-textarea"
                                                             />
+                                                        ) : field.type === 'file' ? (
+                                                            <div className="space-y-2">
+                                                                {mode === 'edit' && currentPhotoPreview && (
+                                                                    <div className="flex items-center gap-3">
+                                                                        <img
+                                                                            src={currentPhotoPreview}
+                                                                            alt="Foto saat ini"
+                                                                            className="h-16 w-16 rounded-xl border border-white/30 object-cover"
+                                                                        />
+                                                                        <span className="text-xs text-white/75">
+                                                                            Foto saat ini. {field.editHint}
+                                                                        </span>
+                                                                    </div>
+                                                                )}
+                                                                <input
+                                                                    id={field.name}
+                                                                    type="file"
+                                                                    accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                                                                    disabled={submitting}
+                                                                    onChange={(e) =>
+                                                                        setFileValues((prev) => ({
+                                                                            ...prev,
+                                                                            [field.name]: e.target.files?.[0] ?? null,
+                                                                        }))
+                                                                    }
+                                                                    className="glass-input glass-file w-full"
+                                                                />
+                                                            </div>
                                                         ) : (
                                                             <Input
                                                                 id={field.name}
