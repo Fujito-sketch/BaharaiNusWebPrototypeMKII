@@ -74,7 +74,7 @@ export default function CreateListing() {
                                 <PlusSquare className="h-4 w-4" aria-hidden="true" />
                                 Create Listing
                             </Link>
-                            <Link href={route('my_listings')} className="dash-nav-btn">
+                            <Link href={route('complaint')} className="dash-nav-btn">
                                 <FrownIcon className="h-4 w-4" aria-hidden="true" />
                                 Complaint
                             </Link>

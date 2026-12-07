@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 use Inertia\Inertia;
 
 class BuyController extends Controller
-{
+{//
     // 1. Ambil daftar ikan yang tersedia untuk halaman Market
     public function index()
     {

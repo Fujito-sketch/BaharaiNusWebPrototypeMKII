@@ -24,9 +24,9 @@ Route::middleware(['auth'])->group(function () {
     Route::get('listings/{id}', [BuyController::class, 'showListing'])->name('buyer.listing.show');
     Route::post('listings/{buyer_id}/{listing_id}/{seller_id}/buy', [BuyController::class, 'buyListing'])->name('buyer.listing.buy');
 
-    Route::get('mylist', function () {
-        return Inertia::render('seller/my_listings');
-    })->name('my_listings');
+    Route::get('mylist', [SellController::class, 'showMyList'])->name('my_listings');
+    Route::get('mylist/{id}', [SellController::class, 'editListing'])->name('edit_listing');
+    Route::get('update_listing/{id}', [SellController::class, 'updateListing'])->name('update_listing');
 
     Route::get('profile', function () {
         return Inertia::render('profile');

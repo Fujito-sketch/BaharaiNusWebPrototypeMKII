@@ -8,19 +8,14 @@ const accountBalance = 12500000;
 
 type Listing = {
     id: number;
-    username: string;
-    date: string; // ISO date
-    price: number; // in Rupiah
+    title: string;
+    weight: number;
+    price_per_kg: number;
+    collection_date: string;
+    seller?: {
+        name: string;
+    } | null;
 };
-
-const listings: Listing[] = [
-    { id: 1, username: 'andi_nelayan', date: '2026-11-28', price: 450000 },
-    { id: 2, username: 'siti_nelayan', date: '2026-11-25', price: 1200000 },
-    { id: 3, username: 'budi_laut', date: '2026-11-21', price: 875000 },
-    { id: 4, username: 'rina_bahari', date: '2026-11-17', price: 230000 },
-    { id: 5, username: 'joko_bahari', date: '2026-11-12', price: 2150000 },
-    { id: 6, username: 'wati_nelayan', date: '2026-11-08', price: 660000 },
-];
 
 const rupiah = new Intl.NumberFormat('id-ID', {
     style: 'currency',
@@ -31,7 +26,7 @@ const rupiah = new Intl.NumberFormat('id-ID', {
 const formatDate = (iso: string) =>
     new Date(iso).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
 
-export default function Market() {
+export default function Market({ listings = [] }: { listings?: Listing[] }) {
     const { auth } = usePage<SharedData>().props;
 
     // Placeholder: replace with the real purchase logic (e.g. router.post(route('...'), { listing: listing.id }))
@@ -69,22 +64,27 @@ export default function Market() {
                                 <User className="h-4 w-4" aria-hidden="true" />
                                 Profile
                             </Link>
-                            <Link href={route('listings')} className="dash-nav-btn">
+                            <Link href={route('listings')} className="dash-nav-btn" aria-current="page">
                                 <Store className="h-4 w-4" aria-hidden="true" />
                                 Market
                             </Link>
-                            <Link href="#" className="dash-nav-btn dash-nav-btn-active">
-                                <Package className="h-4 w-4" aria-hidden="true" />
-                                My Listings
-                            </Link>
-                            <Link href={route('createlist')} className="dash-nav-btn">
-                                <PlusSquare className="h-4 w-4" aria-hidden="true" />
-                                Create Listing
-                            </Link>
-                            <Link href={route('complaint')} className="dash-nav-btn">
-                                <FrownIcon className="h-4 w-4" aria-hidden="true" />
-                                Complaint
-                            </Link>
+                            {(auth.user.role == 'nelayan') &&
+                                (<>
+                                    <Link href="#" className="dash-nav-btn dash-nav-btn-active">
+                                        <Package className="h-4 w-4" aria-hidden="true" />
+                                        My Listings
+                                    </Link>
+                                    <Link href={route('createlist')} className="dash-nav-btn">
+                                        <PlusSquare className="h-4 w-4" aria-hidden="true" />
+                                        Create Listing
+                                    </Link>
+                                    <Link href={route('complaint')} className="dash-nav-btn">
+                                        <FrownIcon className="h-4 w-4" aria-hidden="true" />
+                                        Complaint
+                                    </Link>
+                                </>
+                                )
+                            }
                             <Link href={route('dashboard')} className="dash-nav-btn">
                                 <Package className="h-4 w-4" aria-hidden="true" />
                                 Dashboard
@@ -121,7 +121,7 @@ export default function Market() {
                                 <table className="dash-table">
                                     <thead>
                                         <tr>
-                                            <th scope="col">Username</th>
+                                            <th scope="col">Title</th>
                                             <th scope="col">Date</th>
                                             <th scope="col" className="text-right">
                                                 Price
@@ -132,38 +132,48 @@ export default function Market() {
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        {listings.map((listing) => (
-                                            <tr key={listing.id}>
-                                                <td>{listing.username}</td>
-                                                <td>
-                                                    <time dateTime={listing.date}>{formatDate(listing.date)}</time>
+                                        {listings.length === 0 ? (
+                                            <tr>
+                                                <td colSpan={4} className="text-center text-white/70">
+                                                    Belum ada ikan yang dijual saat ini.
                                                 </td>
-                                                <td className="text-right">{rupiah.format(listing.price)}</td>
-                                                <td className="text-right">
-                                                    {(auth.user.role == "nelayan") && (
-                                                        <button
-                                                            type="button"
-                                                            className="btn-buy"
-                                                            onClick={() => handleBuy(listing)}
-                                                            aria-label={`Buy listing from ${listing.username}`}
-                                                        >
-                                                            <Eye className="h-4 w-4" aria-hidden="true" />
-                                                            Inspect
-                                                        </button>
-                                                    ) || (
-                                                            <button
-                                                                type="button"
+                                            </tr>
+                                        ) : (
+                                            listings.map((listing) => (
+                                                <tr key={listing.id}>
+                                                    <td>
+                                                        {listing.title ?? 'Nelayan'}
+                                                    </td>
+                                                    <td>
+                                                        <time dateTime={listing.collection_date}>
+                                                            {formatDate(listing.collection_date)}
+                                                        </time>
+                                                    </td>
+                                                    <td className="text-right">
+                                                        {rupiah.format(listing.weight * listing.price_per_kg)}
+                                                    </td>
+                                                    <td className="text-right">
+                                                        {auth.user.role == 'nelayan' ? (
+                                                            <Link
+                                                                href={route('edit_listing', listing.id)}
                                                                 className="btn-buy"
-                                                                onClick={() => handleBuy(listing)}
-                                                                aria-label={`Buy listing from ${listing.username}`}
+                                                            >
+                                                                <Eye className="h-4 w-4" aria-hidden="true" />
+                                                                Inspect
+                                                            </Link>
+                                                        ) : (
+                                                            <Link
+                                                                href={route('buyer.listing.show', listing.id)}
+                                                                className="btn-buy"
                                                             >
                                                                 <ShoppingCart className="h-4 w-4" aria-hidden="true" />
                                                                 Buy
-                                                            </button>
+                                                            </Link>
                                                         )}
-                                                </td>
-                                            </tr>
-                                        ))}
+                                                    </td>
+                                                </tr>
+                                            ))
+                                        )}
                                     </tbody>
                                 </table>
                             </div>
