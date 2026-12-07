@@ -62,12 +62,34 @@ class SellController extends Controller
         ]);
     }
 
-    public function approve(string $id)
+    public function approve(string $id, string $seller_id)
     {
         $approved_listing = Listing::updateOrCreate(
             ['id' => $id],
             ['payment_status' => 'paid']
         );
+
+            $selected_listing = Listing::where([
+                ['id', '=', $id],
+            ])->firstOrFail();
+        
+            $seller_account = User::where([
+                ['id', '=', $seller_id],
+            ])->firstOrFail();
+
+            $seller_balance = $seller_account->balance;
+
+            $price = $selected_listing->price_per_kg;
+            $weight = $selected_listing->weight;
+
+            $payout = $price * $weight;
+        
+            User::updateOrCreate(
+                ['id' => $seller_id],
+                [
+                    'balance' => $seller_balance + $payout,
+                ]
+            );
     }
 
     public function cancel(string $id)

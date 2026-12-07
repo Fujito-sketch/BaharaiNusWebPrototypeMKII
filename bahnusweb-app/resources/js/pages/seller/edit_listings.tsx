@@ -67,7 +67,7 @@ export default function UpdateListingDetails({ listing }: { listing: ListingDeta
 
     const approve: FormEventHandler = () => {
         post(
-            route('approve', { id: listing.id })
+            route('approve', { id: listing.id, sell_id: auth.user.id })
         );
     }
 
@@ -253,7 +253,7 @@ export default function UpdateListingDetails({ listing }: { listing: ListingDeta
                             </div>
 
                             {listing.payment_filepath && (
-                                <div>
+                                <div className='gap-3'>
                                     <div className="mt-5">
                                         <p className="mb-2 text-sm font-semibold text-white">
                                             Info / QR Pembayaran dari Nelayan:
@@ -277,20 +277,33 @@ export default function UpdateListingDetails({ listing }: { listing: ListingDeta
                                             <form className="profile-form" onSubmit={approve}>
                                                 <div className="grid gap-2">
                                                     <div className="profile-actions">
-                                                        <button
-                                                            type="submit"
-                                                            className="btn-save"
-                                                        >
-                                                            Terima Bukti Pembayaran
-                                                        </button>
+                                                        {(listing.payment_status == "paid") && (
+                                                            <button
+                                                                type="submit"
+                                                                className="btn-save"
+                                                                disabled
+                                                            >
+                                                                Pembayaran Sudah Diterima
+                                                            </button>
+                                                        ) || (
+                                                                <button
+                                                                    type="submit"
+                                                                    className="btn-save"
+                                                                >
+                                                                    Terima Bukti Pembayaran
+                                                                </button>
+                                                            )}
                                                     </div>
                                                 </div>
                                             </form>
                                         </div>
                                     ) || (
-                                            <p className="mb-2 text-sm font-semibold text-white">
-                                                Belum Ada Yang Membeli...
-                                            </p>
+                                            <div>
+                                                <br />
+                                                <p className="mb-2 text-sm font-semibold text-white">
+                                                    Belum Ada Yang Membeli...
+                                                </p>
+                                            </div>
                                         )}
                                 </div>
                             )}

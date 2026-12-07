@@ -68,13 +68,6 @@ class BuyController extends Controller
                     'proof_filename' => $imgname,
                 ]
             );
-
-            User::updateOrCreate(
-                ['id' => $seller_id],
-                [
-                    'balance' => $seller_balance + $payout,
-                ]
-            );
         }
 
         return to_route('listings');

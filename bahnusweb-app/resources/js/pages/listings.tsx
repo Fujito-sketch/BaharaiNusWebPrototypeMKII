@@ -125,7 +125,7 @@ export default function Market({ listings = [] }: { listings?: Listing[] }) {
                                 <table className="dash-table">
                                     <thead>
                                         <tr>
-                                            <th scope="col">Username</th>
+                                            <th scope="col">Title</th>
                                             <th scope="col">Date</th>
                                             <th scope="col" className="text-right">
                                                 Price
@@ -146,8 +146,8 @@ export default function Market({ listings = [] }: { listings?: Listing[] }) {
                                             listings.map((listing) => (
                                                 <tr key={listing.id}>
                                                     <td>
-                                                        {listing.seller?.name ?? 'Nelayan'}{' '}
-                                                        <span className="text-xs text-white/70">({listing.title})</span>
+                                                        {listing?.title ?? 'Nelayan'}{' '}
+                                                        <span className="text-xs text-white/70">({listing?.seller?.name})</span>
                                                     </td>
                                                     <td>
                                                         <time dateTime={listing.collection_date}>
