@@ -228,13 +228,13 @@ export default function CreateListing() {
 
                                     <div className="grid gap-1.5 md:col-span-2">
                                         <Label htmlFor="payment_file" className="auth-label">
-                                            Payment File
+                                            Payment Image (JPG / PNG / WebP)
                                         </Label>
                                         <Input
                                             id="payment_file"
                                             type="file"
                                             required
-                                            accept="image/*,.pdf"
+                                            accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
                                             onChange={(e) => setData('payment_file', e.target.files?.[0] ?? null)}
                                             className="glass-input glass-file"
                                         />
