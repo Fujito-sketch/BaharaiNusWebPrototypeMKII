@@ -10,6 +10,9 @@ class SellController extends Controller
 {
     public function createListing(Request $request)
     {
+                $request->validate([
+            'payment_file' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+        ]);
         $title = $request->title;
         $sellID = $request->seller_id;
         $fish = $request->fish_type;
