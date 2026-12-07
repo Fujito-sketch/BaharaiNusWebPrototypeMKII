@@ -1,5 +1,5 @@
 import { Head, useForm } from '@inertiajs/react';
-import { Fish, LoaderCircle, ShoppingBag } from 'lucide-react';
+import { AlertCircle, Fish, LoaderCircle, ShoppingBag } from 'lucide-react';
 import { FormEventHandler, useState } from 'react';
 
 import InputError from '@/components/input-error';
@@ -32,6 +32,7 @@ export default function Register() {
         password_confirmation: '',
     });
     const [acceptedTerms, setAcceptedTerms] = useState(false);
+    const errorMessages = Object.values(errors).filter(Boolean);
 
     const submit: FormEventHandler = (e) => {
         e.preventDefault();
@@ -53,12 +54,27 @@ export default function Register() {
 
             <div className="auth-bg">
                 <img src="/images/logo.png" alt="Bahari Nusantara" className="auth-logo" />
-
                 <div className="auth-glass-card">
                     <div className="text-center">
                         <h1 className="auth-title">Create Your Account</h1>
                         <p className="auth-subtitle">Masuk dan lanjutkan perjalananmu bersama komunitas bahari.</p>
                     </div>
+                    {errorMessages.length > 0 && (
+                        <div
+                            role="alert"
+                            className="mt-5 flex items-start gap-3 rounded-xl border border-red-300/60 bg-red-500/20 px-4 py-3 text-sm text-red-100"
+                        >
+                            <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-200" aria-hidden="true" />
+                            <div>
+                                <p className="font-semibold text-white">Pendaftaran Gagal</p>
+                                <ul className="mt-1 list-disc space-y-0.5 pl-4">
+                                    {errorMessages.map((msg, idx) => (
+                                        <li key={idx}>{msg}</li>
+                                    ))}
+                                </ul>
+                            </div>
+                        </div>
+                    )}
 
                     <form className="mt-8 flex flex-col gap-4" onSubmit={submit}>
                         <div className="grid gap-1.5">
@@ -207,7 +223,7 @@ export default function Register() {
                         </p>
                     </form>
                 </div>
-            </div>
+            </div >
         </>
     );
 }

@@ -31,4 +31,12 @@ class ProfileUpdateRequest extends FormRequest
             'no_telp' => ['required', 'string', 'max:255', Rule::unique(User::class)->ignore($this->user()->id)]
         ];
     }
+    
+    public function messages(): array
+    {
+        return [
+            'email.unique' => 'Email ini sudah digunakan oleh akun lain. Silakan pakai email berbeda.',
+            'no_telp.unique' => 'Nomor telepon ini sudah digunakan oleh akun lain. Silakan pakai nomor berbeda.',
+        ];
+    }
 }
