@@ -107,26 +107,28 @@ class SellController extends Controller
         );
     }
 
-    public function submitComplaint(Request $request, string $id)
+       public function submitComplaint(Request $request)
     {
         $this->ensureNelayan();
 
         $validated = $request->validate([
-            'safety' => ['required', 'integer', 'min:0', 'max:100'],
-            'health' => ['required', 'integer', 'min:0', 'max:100'],
-            'fuel' => ['required', 'integer', 'min:0', 'max:100'],
-            'equipment' => ['required', 'integer', 'min:0', 'max:100'],
+            'safety_point' => ['required', 'integer', 'min:0', 'max:100'],
+            'health_point' => ['required', 'integer', 'min:0', 'max:100'],
+            'fuel_point' => ['required', 'integer', 'min:0', 'max:100'],
+            'equipment_point' => ['required', 'integer', 'min:0', 'max:100'],
             'comment' => ['required', 'string', 'max:2000'],
         ]);
 
         Complaint::create([
-            'user_id' => $id,
-            'safety_point' => $validated['safety'],
-            'health_point' => $validated['health'],
-            'fuel_point' => $validated['fuel'],
-            'equipment_point' => $validated['equipment'],
+            'user_id' => Auth::id(),
+            'safety_point' => $validated['safety_point'],
+            'health_point' => $validated['health_point'],
+            'fuel_point' => $validated['fuel_point'],
+            'equipment_point' => $validated['equipment_point'],
             'comment' => $validated['comment'],
         ]);
+
+        return back();
     }
 
     public function showMyList()

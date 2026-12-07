@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Complaint extends Model
 {
-    protected $table = "complaints_table";
+        protected $table = "complaints";
 
     protected $fillable = ['user_id', 'safety_point', 'health_point', 'fuel_point', 'equipment_point', 'comment'];
 

@@ -47,13 +47,16 @@ export default function Market({ listings = [] }: { listings?: Listing[] }) {
 
             <div className="dash-page">
                 {/* Top segment */}
-                <header className="dash-card dash-header">
-                    <div className="dash-logo-chip">
-                        <img src="/images/logo.png" alt="Bahari Nusantara" className="h-15 p-0 w-auto" />
-                    </div>
-                    <h1 className="dash-title">Hello, {auth?.user?.name ?? 'there'}!</h1>
-                </header>
+                <header className="dash-header">
+                    <Link href={route('dashboard')} className="dash-logo-chip">
+                        <img src="/images/logo.png" alt="Bahari Nusantara" className="h-12 w-auto p-0 sm:h-14" />
+                    </Link>
 
+                    <Link href={route('search')} className="dash-search-pill">
+                        <Search className="h-4 w-4 text-[#154c5b]" aria-hidden="true" />
+                        <span>Search</span>
+                    </Link>
+                </header>
                 {/* Two horizontal segments: side nav + main */}
                 <div className="dash-layout dash-layout-wide">
                     {/* Side nav */}
@@ -110,6 +113,16 @@ export default function Market({ listings = [] }: { listings?: Listing[] }) {
 
                     {/* Main: balance + listings (now spans the old weather column too) */}
                     <main className="dash-main">
+                        <div className="dash-greeting-row">
+                            <div>
+                                <h1 className="dash-greeting-title">
+                                    Hallo, <span className="dash-greeting-name">{auth?.user?.name ?? 'there'}</span>
+                                </h1>
+                                <p className="dash-greeting-sub">
+                                    Jelajahi hasil tangkapan segar dari nelayan Bahari Nusantara.
+                                </p>
+                            </div>
+                        </div>
                         <section className="dash-card dash-section" aria-labelledby="balance-heading">
                             <h2 id="balance-heading" className="dash-section-title">
                                 Account Balance

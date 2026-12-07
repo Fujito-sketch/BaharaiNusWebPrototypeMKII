@@ -649,17 +649,16 @@
     overflow-x: hidden;
 }
 
-/* ---------- Shared card (same teal as the register glass card) ---------- */
+/* ---------- Shared card (Figma Bahari Nusantara ocean teal) ---------- */
 .dash-card {
     color: #fff;
-    background: rgba(8, 62, 82, 0.96);
-    /* slightly more opaque than the register card: no photo behind it here */
-    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: #154c5b;
+    border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: 1.5rem;
-    box-shadow: 0 12px 30px rgba(8, 62, 82, 0.25);
+    box-shadow: 0 10px 26px rgba(15, 58, 72, 0.18);
 }
 
-/* ---------- Top segment ---------- */
+/* ---------- Top segment (clean white bar like Figma) ---------- */
 .dash-header {
     display: flex;
     flex-wrap: wrap;
@@ -667,30 +666,33 @@
     max-width: 90rem;
     margin-inline: auto;
     align-items: center;
-    gap: 1.25rem;
-    padding: 1rem 1.5rem;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    padding: 0.35rem 0.25rem;
+    color: #111827;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
 }
 
-/* The logo has dark text, so it sits on a white chip */
 .dash-logo-chip {
     display: flex;
     flex-shrink: 0;
     align-items: center;
-    padding: 0.4rem 1rem;
-    background: #fff;
-    border-radius: 9999px;
+    padding: 0;
+    background: transparent;
+    border-radius: 0;
 }
 
 .dash-title {
-    font-size: clamp(1.15rem, 2.5vw, 1.5rem);
-    font-weight: 700;
+    font-size: clamp(1.3rem, 2.6vw, 1.75rem);
+    font-weight: 800;
     line-height: 1.2;
-    color: #fff;
+    color: #154c5b;
     overflow-wrap: anywhere;
 }
 
-/* ---------- 3-column row ---------- */
-/* ---------- 3-column row ---------- */
 /* ---------- 3-column row ---------- */
 .dash-layout {
     display: grid;
@@ -703,7 +705,7 @@
 
 @media (min-width: 1024px) {
     .dash-layout {
-        grid-template-columns: 14rem minmax(0, 1fr) 16rem;
+        grid-template-columns: 14.5rem minmax(0, 1fr) 16rem;
         align-items: start;
     }
 }
@@ -713,7 +715,7 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 2rem;
+    gap: 1.75rem;
     padding: 1.25rem;
 }
 
@@ -722,21 +724,21 @@
     width: 100%;
     align-items: center;
     gap: 0.75rem;
-    padding: 0.7rem 1rem;
+    padding: 0.72rem 1rem;
     font-size: 0.9rem;
     font-weight: 500;
     text-align: left;
     color: #fff;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1.5px solid rgba(255, 255, 255, 0.3);
-    border-radius: 0.75rem;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 0.9rem;
     cursor: pointer;
-    transition: background-color 150ms, border-color 150ms;
+    transition: background-color 150ms, border-color 150ms, transform 150ms;
 }
 
 .dash-nav-btn:hover {
-    background: rgba(255, 255, 255, 0.2);
-    border-color: rgba(255, 255, 255, 0.6);
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.55);
 }
 
 .dash-nav-btn:focus-visible {
@@ -745,10 +747,10 @@
 }
 
 .dash-nav-btn-logout {
-    color: #0b4a60;
+    color: #154c5b;
     background: #fff;
     border-color: #fff;
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .dash-nav-btn-logout:hover {
@@ -1242,4 +1244,126 @@
     .dash-weather-stats dd {
         font-size: 1.2rem;
     }
+}
+
+/* ==========================================================
+   Figma-style Dashboard Additions (Header Search Pill,
+   Greeting + Weather Pill, Last Transaction Pill Cards)
+   ========================================================== */
+.dash-search-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-width: 11rem;
+    height: 2.65rem;
+    padding: 0 1.15rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #5b7b86;
+    background: #fff;
+    border: 1.5px solid #154c5b;
+    border-radius: 9999px;
+    transition: background-color 150ms, color 150ms, box-shadow 150ms;
+}
+
+.dash-search-pill:hover {
+    color: #154c5b;
+    background: #eef6f8;
+    box-shadow: 0 4px 12px rgba(21, 76, 91, 0.12);
+}
+
+.dash-greeting-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+}
+
+.dash-greeting-title {
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    font-weight: 800;
+    line-height: 1.15;
+    color: #111827;
+}
+
+.dash-greeting-name {
+    color: #154c5b;
+}
+
+.dash-greeting-sub {
+    margin-top: 0.25rem;
+    font-size: 0.85rem;
+    color: #4b5563;
+}
+
+.dash-weather-pill {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem 1.15rem;
+    padding: 0.7rem 1.25rem;
+    color: #fff;
+    background: #154c5b;
+    border-radius: 1.25rem;
+    box-shadow: 0 8px 20px rgba(21, 76, 91, 0.2);
+}
+
+.dash-weather-icon-badge {
+    display: flex;
+    height: 2.75rem;
+    width: 2.75rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    color: #f59e0b;
+    background: #fff;
+    border-radius: 9999px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.dash-tx-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    margin-top: 1.1rem;
+}
+
+.dash-tx-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    padding: 0.9rem 1.15rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 1rem;
+    transition: background-color 150ms, border-color 150ms;
+}
+
+.dash-tx-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+.dash-tx-avatar {
+    display: flex;
+    height: 2.5rem;
+    width: 2.5rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #154c5b;
+    background: #e6f4f8;
+    border-radius: 9999px;
+}
+
+.dash-tx-amount {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #4ade80;
+    font-variant-numeric: tabular-nums;
 }

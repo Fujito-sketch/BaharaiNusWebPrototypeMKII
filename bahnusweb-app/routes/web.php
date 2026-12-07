@@ -52,6 +52,8 @@ Route::middleware(['auth'])->group(function () {
         return Inertia::render('seller/complaintform');
     })->name('complaint');
 
+        Route::post('complaint', [SellController::class, 'submitComplaint'])->name('complaint.store');
+
     Route::post('createlist', [SellController::class, 'createListing'])->name('newlist');
 });
 

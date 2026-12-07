@@ -365,15 +365,13 @@ export default function AdminDashboard({ adminUsername, datasets }: AdminDashboa
             </Head>
 
             <div className="dash-page">
-                <header className="dash-card dash-header">
+                <header className="dash-header">
                     <div className="dash-logo-chip">
-                        <img src="/images/logo.png" alt="Bahari Nusantara" className="h-15 w-auto p-0" />
+                        <img src="/images/logo.png" alt="Bahari Nusantara" className="h-12 w-auto p-0 sm:h-14" />
                     </div>
-                    <div>
-                        <h1 className="dash-title flex items-center gap-2">
-                            <Shield className="h-6 w-6" aria-hidden="true" />
-                            Admin Dashboard ({adminUsername})
-                        </h1>
+                    <div className="dash-search-pill pointer-events-none justify-center font-semibold text-[#154c5b]">
+                        <Shield className="h-4 w-4 text-[#154c5b]" aria-hidden="true" />
+                        <span>Admin Panel</span>
                     </div>
                 </header>
 
@@ -411,6 +409,16 @@ export default function AdminDashboard({ adminUsername, datasets }: AdminDashboa
 
                     {/* Main Area: Tabel Ringkas ATAU Form Pre-Filled Detail/Edit & Create */}
                     <main className="dash-main">
+                        <div className="dash-greeting-row">
+                            <div>
+                                <h1 className="dash-greeting-title">
+                                    Hallo, <span className="dash-greeting-name">{adminUsername}</span>
+                                </h1>
+                                <p className="dash-greeting-sub">
+                                    Kelola seluruh data Bahari Nusantara dari panel Admin di sini.
+                                </p>
+                            </div>
+                        </div>
                         <section className="dash-card dash-section dash-section-grow">
                             {mode === 'table' ? (
                                 <>
