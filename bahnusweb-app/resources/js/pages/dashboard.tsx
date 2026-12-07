@@ -28,13 +28,13 @@ function getWeatherIndicator(weather?: WeatherData) {
     return { label: 'Sunny', Icon: Sun };
 }
 
-const transactions = [
-    { id: 1, username: 'andi_nelayan', date: '2026-11-28', price: 450000 },
-    { id: 2, username: 'siti_pembeli', date: '2026-11-25', price: 1200000 },
-    { id: 3, username: 'budi_laut', date: '2026-11-21', price: 875000 },
-    { id: 4, username: 'rina_market', date: '2026-11-17', price: 230000 },
-    { id: 5, username: 'joko_bahari', date: '2026-11-12', price: 2150000 },
-];
+type TransactionItem = {
+    id: number;
+    username: string;
+    title?: string;
+    date: string;
+    price: number;
+};
 
 const rupiah = new Intl.NumberFormat('id-ID', {
     style: 'currency',
@@ -45,7 +45,13 @@ const rupiah = new Intl.NumberFormat('id-ID', {
 const formatDate = (iso: string) =>
     new Date(iso).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
 
-export default function Dashboard({ weather }: { weather?: WeatherData }) {
+export default function Dashboard({
+    weather,
+    transactions = [],
+}: {
+    weather?: WeatherData;
+    transactions?: TransactionItem[];
+}) {
     const { auth } = usePage<SharedData>().props;
     const weatherIndicator = getWeatherIndicator(weather);
     const WeatherIcon = weatherIndicator.Icon;
@@ -151,15 +157,30 @@ export default function Dashboard({ weather }: { weather?: WeatherData }) {
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        {transactions.map((t) => (
-                                            <tr key={t.id}>
-                                                <td>{t.username}</td>
-                                                <td>
-                                                    <time dateTime={t.date}>{formatDate(t.date)}</time>
+                                        {transactions.length === 0 ? (
+                                            <tr>
+                                                <td colSpan={3} className="text-center text-white/70">
+                                                    Belum ada transaksi yang selesai (paid).
                                                 </td>
-                                                <td>{rupiah.format(t.price)}</td>
                                             </tr>
-                                        ))}
+                                        ) : (
+                                            transactions.map((t) => (
+                                                <tr key={t.id}>
+                                                    <td>
+                                                        {t.username}
+                                                        {t.title && (
+                                                            <span className="ml-1.5 text-xs text-white/70">
+                                                                ({t.title})
+                                                            </span>
+                                                        )}
+                                                    </td>
+                                                    <td>
+                                                        <time dateTime={t.date}>{formatDate(t.date)}</time>
+                                                    </td>
+                                                    <td>{rupiah.format(t.price)}</td>
+                                                </tr>
+                                            ))
+                                        )}
                                     </tbody>
                                 </table>
                             </div>
