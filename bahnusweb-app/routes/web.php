@@ -26,7 +26,9 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('mylist', [SellController::class, 'showMyList'])->name('my_listings');
     Route::get('mylist/{id}', [SellController::class, 'editListing'])->name('edit_listing');
-    Route::get('update_listing/{id}', [SellController::class, 'updateListing'])->name('update_listing');
+    Route::post('update_listing/{id}', [SellController::class, 'updateListing'])->name('update_listing');
+
+    Route::post('approve/{id}', [SellController::class, 'approve'])->name('approve');
 
     Route::get('profile', function () {
         return Inertia::render('profile');

@@ -6,7 +6,7 @@ import InputError from '@/components/input-error';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { type SharedData } from '@/types';
-
+//remember me..
 type ListingDetail = {
     id: number;
     seller_id: number;
@@ -19,6 +19,9 @@ type ListingDetail = {
     location_link: string;
     payment_filepath: string | null;
     payment_filename: string | null;
+    payment_status: string;
+    proof_filepath: string | null;
+    proof_filename: string | null;
     seller?: {
         name: string;
         no_telp: string;
@@ -46,6 +49,7 @@ export default function UpdateListingDetails({ listing }: { listing: ListingDeta
         payment_name: null as File | null,
         location_name: listing.location_name,
         location_link: listing.location_link,
+        payment_status: listing.payment_status
     });
 
     const totalPrice = listing.weight * listing.price_per_kg;
@@ -60,6 +64,12 @@ export default function UpdateListingDetails({ listing }: { listing: ListingDeta
             },
         );
     };
+
+    const approve: FormEventHandler = () => {
+        post(
+            route('approve', { id: listing.id })
+        );
+    }
 
     const handleFileChange = (file: File | null) => {
         setData('payment_filepath', file);
@@ -196,28 +206,27 @@ export default function UpdateListingDetails({ listing }: { listing: ListingDeta
                                     placeholder="40.000"
                                     className="glass-input"
                                 />
-                                <Label htmlFor="berat" className="auth-label">
+                                <Label htmlFor="total" className="auth-label">
                                     Harga Total :
                                 </Label>
                                 <Input
-                                    id="berat"
+                                    id="total"
                                     type="text"
                                     required
                                     disabled
                                     value={estimatedTotal}
-                                    onChange={(e) => setData('weight', e.target.valueAsNumber)}
                                     placeholder="22"
                                     className="glass-input"
                                 />
-                                <Label htmlFor="berat" className="auth-label">
+                                <Label htmlFor="lok" className="auth-label">
                                     Lokasi Pengambilan :
                                 </Label>
                                 <Input
-                                    id="berat"
+                                    id="lok"
                                     type="text"
                                     required
                                     value={data.location_name}
-                                    onChange={(e) => setData('weight', e.target.valueAsNumber)}
+                                    onChange={(e) => setData('location_name', e.target.value)}
                                     placeholder="22"
                                     className="glass-input"
                                 />
@@ -226,22 +235,63 @@ export default function UpdateListingDetails({ listing }: { listing: ListingDeta
                                     type="text"
                                     required
                                     value={data.location_link}
-                                    onChange={(e) => setData('weight', e.target.valueAsNumber)}
+                                    onChange={(e) => setData('location_link', e.target.value)}
+                                    placeholder="22"
+                                    className="glass-input"
+                                />
+                                <Label htmlFor="status" className="auth-label">
+                                    Status Pembayaran :
+                                </Label>
+                                <Input
+                                    id="status"
+                                    type="text"
+                                    disabled
+                                    value={data.payment_status}
                                     placeholder="22"
                                     className="glass-input"
                                 />
                             </div>
 
                             {listing.payment_filepath && (
-                                <div className="mt-5">
-                                    <p className="mb-2 text-sm font-semibold text-white">
-                                        Info / QR Pembayaran dari Nelayan:
-                                    </p>
-                                    <img
-                                        src={`/storage/${listing.payment_filepath}`}
-                                        alt="Info pembayaran nelayan"
-                                        className="max-h-72 rounded-xl border border-white/25 object-contain"
-                                    />
+                                <div>
+                                    <div className="mt-5">
+                                        <p className="mb-2 text-sm font-semibold text-white">
+                                            Info / QR Pembayaran dari Nelayan:
+                                        </p>
+                                        <img
+                                            src={`/storage/${listing.payment_filepath}`}
+                                            alt="Info pembayaran nelayan"
+                                            className="max-h-72 rounded-xl border border-white/25 object-contain"
+                                        />
+                                    </div>
+                                    {(listing.proof_filepath != null) && (
+                                        <div className="mt-5">
+                                            <p className="mb-2 text-sm font-semibold text-white">
+                                                Bukti Pembayaran :
+                                            </p>
+                                            <img
+                                                src={`/storage/${listing.proof_filepath}`}
+                                                alt="Info pembayaran nelayan"
+                                                className="max-h-72 rounded-xl border border-white/25 object-contain"
+                                            />
+                                            <form className="profile-form" onSubmit={approve}>
+                                                <div className="grid gap-2">
+                                                    <div className="profile-actions">
+                                                        <button
+                                                            type="submit"
+                                                            className="btn-save"
+                                                        >
+                                                            Terima Bukti Pembayaran
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    ) || (
+                                            <p className="mb-2 text-sm font-semibold text-white">
+                                                Belum Ada Yang Membeli...
+                                            </p>
+                                        )}
                                 </div>
                             )}
                         </section>
@@ -286,12 +336,7 @@ export default function UpdateListingDetails({ listing }: { listing: ListingDeta
                                         className="btn-save"
                                         disabled={processing || !data.payment_filepath}
                                     >
-                                        {processing ? (
-                                            <LoaderCircle className="h-4 w-4 animate-spin" />
-                                        ) : (
-                                            <Upload className="h-4 w-4" aria-hidden="true" />
-                                        )}
-                                        Kirim Bukti &amp; Beli
+                                        Perbarui Data Listing
                                     </button>
                                 </div>
                             </form>
