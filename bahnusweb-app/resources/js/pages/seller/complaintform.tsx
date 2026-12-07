@@ -1,9 +1,11 @@
-import { Head, Link, router, useForm } from '@inertiajs/react';
+import { Head, Link, router, useForm, usePage } from '@inertiajs/react';
 import { FormEventHandler } from 'react';
 import { LogOut, Package, Search, Store, User, PlusSquare, FrownIcon } from 'lucide-react';
 
 import InputError from '@/components/input-error';
 import { Label } from '@/components/ui/label';
+import { type SharedData } from '@/types';
+
 
 // Radio values go 0..100 in this step. Set to 1 for every value (101 options per field).
 const POINT_STEP = 10;
@@ -58,7 +60,10 @@ function PointRadioGroup({ name, label, value, onChange, error }: PointRadioGrou
 }
 
 export default function TripReport() {
-    const { data, setData, errors } = useForm({
+
+    const { auth } = usePage<SharedData>().props;
+
+    const { data, setData, errors, post } = useForm({
         safety_point: '',
         health_point: '',
         fuel_point: '',
@@ -70,7 +75,7 @@ export default function TripReport() {
     // When ready: post(route('reports.store')), with `post` taken from useForm.
     const submit: FormEventHandler = (e) => {
         e.preventDefault();
-        console.info('Submit clicked (placeholder):', data);
+        post(route('submit_complaint', { id: auth.user.id }));
     };
 
     return (

@@ -101,10 +101,10 @@ class SellController extends Controller
     }
 
     public function submitComplaint(Request $request, string $id){
-        $safety = $request->safety;
-        $health = $request->health;
-        $fuel = $request->fuel;
-        $equipment = $request->equipment;
+        $safety = $request->safety_point;
+        $health = $request->health_point;
+        $fuel = $request->fuel_point;
+        $equipment = $request->equipment_point;
         $comment = $request->comment;
 
         $newComplaint = Complaint::create([

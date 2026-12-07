@@ -45,6 +45,8 @@ Route::middleware(['auth'])->group(function () {
     })->name('complaint');
 
     Route::post('createlist', [SellController::class, 'createListing'])->name('newlist');
+
+    Route::post('submit_complaint/{id}', [SellController::class, 'submitComplaint'])->name('submit_complaint');
 });
 
 Route::prefix('admin')->name('admin.')->group(function () {
