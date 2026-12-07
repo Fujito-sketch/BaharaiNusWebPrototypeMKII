@@ -126,12 +126,14 @@ export default function Dashboard({ weather }: { weather?: WeatherData }) {
 
                     {/* Main: balance + transactions */}
                     <main className="dash-main">
-                        <section className="dash-card dash-section" aria-labelledby="balance-heading">
-                            <h2 id="balance-heading" className="dash-section-title">
-                                Account Balance
-                            </h2>
-                            <p className="dash-balance">{rupiah.format(auth?.user?.balance ?? 'cash idfk')}</p>
-                        </section>
+                        {(auth.user.role == "nelayan") && (
+                            <section className="dash-card dash-section" aria-labelledby="balance-heading">
+                                <h2 id="balance-heading" className="dash-section-title">
+                                    Account Balance
+                                </h2>
+                                <p className="dash-balance">{rupiah.format(auth?.user?.balance ?? 'cash idfk')}</p>
+                            </section>
+                        )}
 
                         <section className="dash-card dash-section" aria-labelledby="transactions-heading">
                             <h2 id="transactions-heading" className="dash-section-title">
