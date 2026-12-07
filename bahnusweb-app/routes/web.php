@@ -20,7 +20,9 @@ Route::middleware(['auth'])->group(function () {
        Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
         Route::get('search', [SearchController::class, 'index'])->name('search');
 
-    Route::get('create-listing', function () {
+       Route::get('create-listing', function () {
+        abort_unless(auth()->user()?->role === 'nelayan', 403, 'Halaman ini khusus untuk Nelayan.');
+
         return Inertia::render('seller/create_listing');
     })->name('new_listing');
 
@@ -38,11 +40,15 @@ Route::middleware(['auth'])->group(function () {
         return Inertia::render('profile');
     })->name('profile');
 
-    Route::get('createlisting', function () {
+       Route::get('createlisting', function () {
+        abort_unless(auth()->user()?->role === 'nelayan', 403, 'Halaman ini khusus untuk Nelayan.');
+
         return Inertia::render('seller/create_listing');
     })->name('createlist');
 
     Route::get('complaint', function () {
+        abort_unless(auth()->user()?->role === 'nelayan', 403, 'Halaman ini khusus untuk Nelayan.');
+
         return Inertia::render('seller/complaintform');
     })->name('complaint');
 
