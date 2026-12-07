@@ -14,7 +14,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        User::updateOrCreate(
+               $admin = User::updateOrCreate(
             ['email' => 'admin@baharinusantara.com'],
             [
                 'name' => 'admin',
@@ -70,6 +70,60 @@ class DatabaseSeeder extends Seeder
                     'short_info' => 'Bahari Nusantara',
                     'bio' => 'Deskripsi singkat dapat diisi atau diubah melalui halaman Admin.',
                     'photo_path' => '/images/team/UPI.JPG',
+                    'created_at' => $now,
+                    'updated_at' => $now,
+                ],
+            ]);
+        }
+                if (DB::table('readingmats')->count() === 0) {
+            $now = now();
+            DB::table('readingmats')->insert([
+                [
+                    'topic' => 'Program BBM Subsidi Nelayan (Solar Bersubsidi)',
+                    'infotexts' => 'Nelayan kecil di Desa Bahari Jaya, Kec. Paciran berhak mengajukan surat rekomendasi pembelian BBM Solar bersubsidi melalui kelompok nelayan / Dinas Perikanan Kab. Lamongan. Siapkan KTP, Kartu KUSUKA, dan data kapal (< 30 GT) untuk pengambilan di SPBUN terdekat.',
+                    'extra_links' => 'https://kkp.go.id',
+                    'created_at' => $now,
+                    'updated_at' => $now,
+                ],
+                [
+                    'topic' => 'Bantuan Asuransi Nelayan (BPAN)',
+                    'infotexts' => 'Program Bantuan Premi Asuransi Nelayan melindungi nelayan dari risiko kecelakaan saat melaut. Pendaftaran dapat dilakukan melalui koperasi nelayan Desa Bahari Jaya dengan melampirkan KTP, Kartu Keluarga, dan Kartu KUSUKA aktif.',
+                    'extra_links' => 'https://kkp.go.id',
+                    'created_at' => $now,
+                    'updated_at' => $now,
+                ],
+                [
+                    'topic' => 'Panduan Penanganan & Pengolahan Hasil Laut',
+                    'infotexts' => 'Segera dinginkan ikan hasil tangkapan dengan es curai (rasio 1:1) setelah didaratkan di TPI untuk menjaga kesegaran. Ikan bernilai tambah dapat diolah menjadi fillet beku, ikan asin higienis, atau abon ikan agar harga jual lebih tinggi.',
+                    'extra_links' => 'https://kkp.go.id',
+                    'created_at' => $now,
+                    'updated_at' => $now,
+                ],
+            ]);
+        }
+
+        if (DB::table('trainings')->count() === 0) {
+            $now = now();
+            DB::table('trainings')->insert([
+                [
+                    'presenter_name' => 'Dinas Perikanan Kab. Lamongan',
+                    'topic' => 'Pelatihan Pengolahan Hasil Laut Bernilai Jual Tinggi',
+                    'class_date' => now()->addDays(7)->toDateString(),
+                    'student_amount' => 12,
+                    'student_id' => $admin->id,
+                    'location_name' => 'Balai Nelayan Desa Bahari Jaya, Kec. Paciran',
+                    'location_link' => 'https://maps.google.com/?q=Paciran+Lamongan',
+                    'created_at' => $now,
+                    'updated_at' => $now,
+                ],
+                [
+                    'presenter_name' => 'Tim Penyuluh Perikanan Paciran',
+                    'topic' => 'Pelatihan Penanganan Ikan Segar & Keselamatan Melaut',
+                    'class_date' => now()->addDays(14)->toDateString(),
+                    'student_amount' => 8,
+                    'student_id' => $admin->id,
+                    'location_name' => 'TPI Paciran, Kab. Lamongan',
+                    'location_link' => 'https://maps.google.com/?q=TPI+Paciran+Lamongan',
                     'created_at' => $now,
                     'updated_at' => $now,
                 ],

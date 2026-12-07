@@ -1,5 +1,5 @@
 import { Head, Link, router, usePage } from '@inertiajs/react';
-import { LogOut, Package, Search, ShoppingCart, Store, User, Eye, PlusSquare, FrownIcon } from 'lucide-react';
+import { BookOpen, LogOut, Package, Search, ShoppingCart, Store, User, Eye, PlusSquare, FrownIcon } from 'lucide-react';
 
 import { type SharedData } from '@/types';
 
@@ -89,6 +89,10 @@ export default function Market({ listings = [] }: { listings?: Listing[] }) {
                                     <Link href={route('complaint')} className="dash-nav-btn">
                                         <FrownIcon className="h-4 w-4" aria-hidden="true" />
                                         Complaint
+                                    </Link>
+                                    <Link href={route('support')} className="dash-nav-btn">
+                                        <BookOpen className="h-4 w-4" aria-hidden="true" />
+                                        Bantuan & Pelatihan
                                     </Link>
                                 </>
                                 )

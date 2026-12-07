@@ -1,6 +1,7 @@
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import {
     Cloud,
+    BookOpen,
     CloudRain,
     CloudSun,
     Droplets,
@@ -14,16 +15,20 @@ import {
     Sun,
     User,
     Wallet,
+    Waves,
+    Wind,
 } from 'lucide-react';
-
 import { type SharedData } from '@/types';
 
 type WeatherData = {
     temperature: number | null;
     humidity: number | null;
     location?: string | null;
+    wind_speed?: number | null;
+    wind_direction?: string | null;
+    wave_height?: string | null;
+    sea_status?: string | null;
 };
-
 function getWeatherIndicator(weather?: WeatherData) {
     if (weather?.temperature == null || weather?.humidity == null) {
         return { label: 'Unavailable', Icon: Cloud };
@@ -124,6 +129,10 @@ export default function Dashboard({
                                         <FrownIcon className="h-4 w-4" aria-hidden="true" />
                                         Complaint
                                     </Link>
+                                    <Link href={route('support')} className="dash-nav-btn">
+                                        <BookOpen className="h-4 w-4" aria-hidden="true" />
+                                        Bantuan & Pelatihan
+                                    </Link>
                                 </>
                             )}
                             <Link href={route('profile')} className="dash-nav-btn">
@@ -157,6 +166,7 @@ export default function Dashboard({
                             </div>
 
                             {/* Pill Cuaca BMKG Real-Time */}
+                            {/* Pill Cuaca Laut & Gelombang BMKG Real-Time */}
                             <aside className="dash-weather-pill" aria-label="Weather BMKG">
                                 <div className="dash-weather-icon-badge">
                                     <WeatherIcon className="h-6 w-6" aria-hidden="true" />
@@ -182,6 +192,21 @@ export default function Dashboard({
                                             <span>{weather.location}</span>
                                         </p>
                                     )}
+                                </div>
+                                <div className="border-l border-white/25 pl-3">
+                                    <p className="flex items-center gap-1 text-xs font-semibold text-white">
+                                        <Waves className="h-3.5 w-3.5 text-cyan-300" aria-hidden="true" />
+                                        <span>Gelombang: {weather?.wave_height ?? '--'}</span>
+                                    </p>
+                                    <p className="mt-0.5 flex items-center gap-1 text-[11px] text-white/80">
+                                        <Wind className="h-3 w-3 shrink-0" aria-hidden="true" />
+                                        <span>
+                                            {weather?.wind_speed != null
+                                                ? `${weather.wind_speed} km/j${weather.wind_direction ? ` (${weather.wind_direction})` : ''}`
+                                                : '-- km/j'}
+                                            {weather?.sea_status ? ` • ${weather.sea_status}` : ''}
+                                        </span>
+                                    </p>
                                 </div>
                             </aside>
                         </div>

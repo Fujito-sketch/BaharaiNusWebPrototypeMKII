@@ -1,5 +1,5 @@
 import { Head, Link, router, usePage } from '@inertiajs/react';
-import { LogOut, Package, Search, ShoppingCart, Store, User, Eye, PlusSquare, FrownIcon } from 'lucide-react';
+import { BookOpen, LogOut, Package, Search, ShoppingCart, Store, User, Eye, PlusSquare, FrownIcon } from 'lucide-react';
 
 import { type SharedData } from '@/types';
 
@@ -9,14 +9,15 @@ const accountBalance = 12500000;
 type Listing = {
     id: number;
     title: string;
+    fish_type?: string;
     weight: number;
     price_per_kg: number;
     collection_date: string;
+    location_name?: string;
     seller?: {
         name: string;
     } | null;
 };
-
 const rupiah = new Intl.NumberFormat('id-ID', {
     style: 'currency',
     currency: 'IDR',
@@ -89,6 +90,10 @@ export default function Market({ listings = [] }: { listings?: Listing[] }) {
                                         <FrownIcon className="h-4 w-4" aria-hidden="true" />
                                         Complaint
                                     </Link>
+                                    <Link href={route('support')} className="dash-nav-btn">
+                                        <BookOpen className="h-4 w-4" aria-hidden="true" />
+                                        Bantuan & Pelatihan
+                                    </Link>
                                 </>
                                 )
                             }
@@ -138,10 +143,11 @@ export default function Market({ listings = [] }: { listings?: Listing[] }) {
                                 <table className="dash-table">
                                     <thead>
                                         <tr>
-                                            <th scope="col">Title</th>
-                                            <th scope="col">Date</th>
+                                            <th scope="col">Hasil Tangkapan</th>
+                                            <th scope="col">Berat & Harga/kg</th>
+                                            <th scope="col">TPI & Tanggal</th>
                                             <th scope="col" className="text-right">
-                                                Price
+                                                Total Harga
                                             </th>
                                             <th scope="col" className="text-right">
                                                 <span className="sr-only">Action</span>
@@ -151,7 +157,7 @@ export default function Market({ listings = [] }: { listings?: Listing[] }) {
                                     <tbody>
                                         {listings.length === 0 ? (
                                             <tr>
-                                                <td colSpan={4} className="text-center text-white/70">
+                                                <td colSpan={5} className="text-center text-white/70">
                                                     Belum ada ikan yang dijual saat ini.
                                                 </td>
                                             </tr>
@@ -159,15 +165,32 @@ export default function Market({ listings = [] }: { listings?: Listing[] }) {
                                             listings.map((listing) => (
                                                 <tr key={listing.id}>
                                                     <td>
-                                                        {listing?.title ?? 'Nelayan'}{' '}
-                                                        <span className="text-xs text-white/70">({listing?.seller?.name})</span>
+                                                        <p className="font-semibold text-white">
+                                                            {listing?.title ?? 'Nelayan'}
+                                                        </p>
+                                                        <p className="text-xs text-white/75">
+                                                            {listing?.fish_type ?? 'Ikan'} • Nelayan:{' '}
+                                                            {listing?.seller?.name ?? '-'}
+                                                        </p>
                                                     </td>
                                                     <td>
-                                                        <time dateTime={listing.collection_date}>
+                                                        <p className="font-medium text-white">{listing.weight} kg</p>
+                                                        <p className="text-xs text-white/75">
+                                                            {rupiah.format(listing.price_per_kg)}/kg
+                                                        </p>
+                                                    </td>
+                                                    <td>
+                                                        <p className="text-white">
+                                                            {listing?.location_name ?? 'TPI'}
+                                                        </p>
+                                                        <time
+                                                            dateTime={listing.collection_date}
+                                                            className="text-xs text-white/75"
+                                                        >
                                                             {formatDate(listing.collection_date)}
                                                         </time>
                                                     </td>
-                                                    <td className="text-right">
+                                                    <td className="text-right font-semibold">
                                                         {rupiah.format(listing.weight * listing.price_per_kg)}
                                                     </td>
                                                     <td className="text-right">
@@ -194,8 +217,7 @@ export default function Market({ listings = [] }: { listings?: Listing[] }) {
                                             ))
                                         )}
                                     </tbody>
-                                </table>
-                            </div>
+                                </table></div>
                         </section>
                     </main>
                 </div>

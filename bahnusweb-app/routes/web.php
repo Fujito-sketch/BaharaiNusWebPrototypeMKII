@@ -7,6 +7,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\AboutController;
+use App\Http\Controllers\SupportController;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -53,7 +54,8 @@ Route::middleware(['auth'])->group(function () {
     })->name('complaint');
 
         Route::post('complaint', [SellController::class, 'submitComplaint'])->name('complaint.store');
-
+    Route::get('bantuan', [SupportController::class, 'index'])->name('support');
+    Route::post('bantuan/trainings/{id}/book', [SupportController::class, 'bookTraining'])->name('support.book');
     Route::post('createlist', [SellController::class, 'createListing'])->name('newlist');
 });
 

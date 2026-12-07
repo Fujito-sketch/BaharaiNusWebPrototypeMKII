@@ -40,9 +40,9 @@ class DashboardController extends Controller
                 ];
             });
 
-        // 2. Ambil cuaca real-time BMKG (Kec. Paciran, Lamongan)
+               // 2. Ambil cuaca real-time BMKG (Kec. Paciran, Lamongan) + angin & estimasi tinggi gelombang
         $adm4 = '35.24.14.2003';
-        $cacheKey = "bmkg_weather_v3_{$adm4}";
+        $cacheKey = "bmkg_weather_v4_{$adm4}";
 
         $weather = Cache::get($cacheKey);
 
@@ -72,10 +72,35 @@ class DashboardController extends Controller
                     $locationLabel = ! empty($locationParts) ? implode(', ', $locationParts) : null;
 
                     if (is_array($firstSlot) && isset($firstSlot['t'], $firstSlot['hu'])) {
+                        $windSpeed = isset($firstSlot['ws']) ? round((float) $firstSlot['ws'], 1) : null;
+                        $windDir = $firstSlot['wd'] ?? null;
+
+                        $waveHeight = null;
+                        $seaStatus = null;
+                        if ($windSpeed !== null) {
+                            if ($windSpeed < 10) {
+                                $waveHeight = '0.2 – 0.5 m';
+                                $seaStatus = 'Tenang (Aman Melaut)';
+                            } elseif ($windSpeed < 20) {
+                                $waveHeight = '0.5 – 1.25 m';
+                                $seaStatus = 'Rendah (Aman Melaut)';
+                            } elseif ($windSpeed < 30) {
+                                $waveHeight = '1.25 – 2.5 m';
+                                $seaStatus = 'Sedang (Waspada)';
+                            } else {
+                                $waveHeight = '> 2.5 m';
+                                $seaStatus = 'Tinggi (Berbahaya)';
+                            }
+                        }
+
                         $weather = [
                             'temperature' => $firstSlot['t'],
                             'humidity' => $firstSlot['hu'],
                             'location' => $locationLabel,
+                            'wind_speed' => $windSpeed,
+                            'wind_direction' => $windDir,
+                            'wave_height' => $waveHeight,
+                            'sea_status' => $seaStatus,
                         ];
 
                         Cache::put($cacheKey, $weather, now()->addMinutes(10));
@@ -92,6 +117,10 @@ class DashboardController extends Controller
                 'temperature' => null,
                 'humidity' => null,
                 'location' => null,
+                'wind_speed' => null,
+                'wind_direction' => null,
+                'wave_height' => null,
+                'sea_status' => null,
             ],
         ]);
     }
