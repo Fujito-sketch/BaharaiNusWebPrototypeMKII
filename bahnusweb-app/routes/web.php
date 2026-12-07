@@ -4,6 +4,7 @@ use App\Http\Controllers\SellController;
 use App\Http\Controllers\BuyController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\LoginController;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
@@ -46,5 +47,13 @@ Route::middleware(['auth'])->group(function () {
     Route::post('createlist', [SellController::class, 'createListing'])->name('newlist');
 });
 
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', [AdminController::class, 'index'])->name('dashboard');
+    Route::post('/login', [AdminController::class, 'login'])->name('login');
+    Route::post('/logout', [AdminController::class, 'logout'])->name('logout');
+    Route::post('/{model}', [AdminController::class, 'store'])->name('store');
+    Route::put('/{model}/{id}', [AdminController::class, 'update'])->name('update');
+    Route::delete('/{model}/{id}', [AdminController::class, 'destroy'])->name('destroy');
+});
 require __DIR__.'/settings.php';
 require __DIR__.'/auth.php';
