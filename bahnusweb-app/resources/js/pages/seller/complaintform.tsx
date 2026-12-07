@@ -58,7 +58,7 @@ function PointRadioGroup({ name, label, value, onChange, error }: PointRadioGrou
 }
 
 export default function TripReport() {
-    const { data, setData, errors } = useForm({
+    const { data, setData, errors, post, processing, reset, recentlySuccessful } = useForm({
         safety_point: '',
         health_point: '',
         fuel_point: '',
@@ -66,11 +66,12 @@ export default function TripReport() {
         comment: '',
     });
 
-    // Placeholder: no real submit yet.
-    // When ready: post(route('reports.store')), with `post` taken from useForm.
     const submit: FormEventHandler = (e) => {
         e.preventDefault();
-        console.info('Submit clicked (placeholder):', data);
+        post(route('complaint.store'), {
+            preserveScroll: true,
+            onSuccess: () => reset(),
+        });
     };
 
     return (
@@ -171,15 +172,18 @@ export default function TripReport() {
                                 </div>
 
                                 <div className="profile-actions">
-                                    <button type="submit" className="btn-save">
-                                        Submit Report
+                                    <button type="submit" className="btn-save" disabled={processing}>
+                                        {processing ? 'Mengirim...' : 'Submit Report'}
                                     </button>
+                                    {recentlySuccessful && (
+                                        <span className="profile-saved">Laporan berhasil dikirim ke Admin!</span>
+                                    )}
                                 </div>
                             </form>
                         </section>
                     </main>
                 </div>
-            </div>
+            </div >
         </>
     );
 }

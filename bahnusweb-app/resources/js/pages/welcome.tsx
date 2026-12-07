@@ -23,7 +23,7 @@ export default function Welcome() {
                         <Link href="/" className="landing-nav-link">
                             Home Page
                         </Link>
-                        <Link href="#about" className="landing-nav-link">
+                        <Link href={route('about')} className="landing-nav-link">
                             About Us
                         </Link>
                     </nav>

@@ -9,13 +9,14 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Inertia\Response;
 use Throwable;
 
 class AdminController extends Controller
 {
-    private array $allowedTables = ['users', 'listings', 'complaints', 'trainings', 'readingmats'];
+    private array $allowedTables = ['users', 'listings', 'complaints', 'trainings', 'readingmats', 'team_members'];
 
     public function index(Request $request): Response
     {
@@ -34,6 +35,7 @@ class AdminController extends Controller
                 'complaints' => DB::table('complaints')->orderByDesc('id')->get(),
                 'trainings' => DB::table('trainings')->orderByDesc('id')->get(),
                 'readingmats' => DB::table('readingmats')->orderByDesc('id')->get(),
+                'team_members' => DB::table('team_members')->orderBy('id')->get(),
             ],
         ]);
     }
@@ -199,11 +201,36 @@ class AdminController extends Controller
                 'location_name' => ['required', 'string', 'max:255'],
                 'location_link' => ['required', 'string', 'max:255'],
             ]),
-            'readingmats' => $request->validate([
+                        'readingmats' => $request->validate([
                 'topic' => ['required', 'string', 'max:255'],
                 'infotexts' => ['required', 'string'],
                 'extra_links' => ['required', 'string'],
             ]),
+            'team_members' => (function () use ($request, $isUpdate, $id) {
+                $validated = $request->validate([
+                    'name' => ['required', 'string', 'max:255'],
+                    'role_title' => ['nullable', 'string', 'max:255'],
+                    'short_info' => ['nullable', 'string', 'max:255'],
+                    'bio' => ['nullable', 'string'],
+                    'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
+                ]);
+
+                if ($request->hasFile('photo')) {
+                    if ($isUpdate && $id !== null) {
+                        $oldPhoto = DB::table('team_members')->where('id', $id)->value('photo_path');
+                        if (is_string($oldPhoto) && str_starts_with($oldPhoto, '/storage/')) {
+                            Storage::disk('public')->delete(str_replace('/storage/', '', $oldPhoto));
+                        }
+                    }
+
+                    $storedPath = $request->file('photo')->store('team', 'public');
+                    $validated['photo_path'] = '/storage/'.$storedPath;
+                }
+
+                unset($validated['photo']);
+
+                return $validated;
+            })(),
         };
     }
 
