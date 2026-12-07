@@ -1,16 +1,32 @@
 import { Head, Link, router, usePage } from '@inertiajs/react';
-import { Droplets, LogOut, Package, Search, Store, Sun, Thermometer, User, PlusSquare, FrownIcon } from 'lucide-react';
+import { Cloud, CloudRain, CloudSun, Droplets, LogOut, MapPin, Package, Search, Store, Sun, Thermometer, User, PlusSquare, FrownIcon } from 'lucide-react';
 
 import { type SharedData } from '@/types';
 
 // ---- Hardcoded placeholder data (replace with props from your controller) ----
 const accountBalance = 12500000;
 
-const weather = {
-    temperature: 29,
-    humidity: 78,
-    condition: 'Sunny',
+type WeatherData = {
+    temperature: number | null;
+    humidity: number | null;
+    location?: string | null;
 };
+
+function getWeatherIndicator(weather?: WeatherData) {
+    if (weather?.temperature == null || weather?.humidity == null) {
+        return { label: 'Unavailable', Icon: Cloud };
+    }
+    if (weather.humidity >= 85) {
+        return { label: 'Rainy', Icon: CloudRain };
+    }
+    if (weather.humidity >= 70) {
+        return { label: 'Cloudy', Icon: Cloud };
+    }
+    if (weather.temperature < 26) {
+        return { label: 'Cool', Icon: CloudSun };
+    }
+    return { label: 'Sunny', Icon: Sun };
+}
 
 const transactions = [
     { id: 1, username: 'andi_nelayan', date: '2026-11-28', price: 450000 },
@@ -29,8 +45,10 @@ const rupiah = new Intl.NumberFormat('id-ID', {
 const formatDate = (iso: string) =>
     new Date(iso).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
 
-export default function Dashboard() {
+export default function Dashboard({ weather }: { weather?: WeatherData }) {
     const { auth } = usePage<SharedData>().props;
+    const weatherIndicator = getWeatherIndicator(weather);
+    const WeatherIcon = weatherIndicator.Icon;
 
     return (
         <>
@@ -149,26 +167,40 @@ export default function Dashboard() {
                     {/* Weather */}
                     <aside className="dash-card dash-weather" aria-labelledby="weather-heading">
                         <h2 id="weather-heading" className="dash-section-title">
-                            Weather
+                            Weather (BMKG)
                         </h2>
                         <div className="dash-weather-condition">
-                            <Sun className="h-10 w-10" aria-hidden="true" />
-                            <span>{weather.condition}</span>
+                            <WeatherIcon className="h-10 w-10" aria-hidden="true" />
+                            <span>{weatherIndicator.label}</span>
                         </div>
+                        {weather?.location && (
+                            <p className="mt-2 flex items-center gap-1.5 text-xs text-white/80">
+                                <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                                <span>Lokasi: {weather.location}</span>
+                            </p>
+                        )}
                         <dl className="dash-weather-stats">
                             <div>
                                 <dt>
                                     <Thermometer className="h-4 w-4" aria-hidden="true" />
                                     Temperature
                                 </dt>
-                                <dd>{weather.temperature}°C</dd>
+                                <dd>
+                                    {weather?.temperature !== null && weather?.temperature !== undefined
+                                        ? `${weather.temperature}°C`
+                                        : '--°C'}
+                                </dd>
                             </div>
                             <div>
                                 <dt>
                                     <Droplets className="h-4 w-4" aria-hidden="true" />
                                     Humidity
                                 </dt>
-                                <dd>{weather.humidity}%</dd>
+                                <dd>
+                                    {weather?.humidity !== null && weather?.humidity !== undefined
+                                        ? `${weather.humidity}%`
+                                        : '--%'}
+                                </dd>
                             </div>
                         </dl>
                     </aside>
