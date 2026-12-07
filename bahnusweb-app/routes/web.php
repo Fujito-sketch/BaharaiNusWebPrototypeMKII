@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\SellController;
+use App\Http\Controllers\BuyController;
 use App\Http\Controllers\LoginController;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
@@ -19,9 +20,9 @@ Route::middleware(['auth'])->group(function () {
         return Inertia::render('seller/create_listing');
     })->name('new_listing');
 
-    Route::get('listings', function () {
-        return Inertia::render('listings');
-    })->name('listings');
+    Route::get('listings', [BuyController::class, 'index'])->name('listings');
+    Route::get('listings/{id}', [BuyController::class, 'showListing'])->name('buyer.listing.show');
+    Route::post('listings/{buyer_id}/{listing_id}/{seller_id}/buy', [BuyController::class, 'buyListing'])->name('buyer.listing.buy');
 
     Route::get('mylist', function () {
         return Inertia::render('seller/my_listings');
