@@ -1,5 +1,5 @@
 import { Head, Link, router, usePage } from '@inertiajs/react';
-import { Droplets, LogOut, Package, Store, Sun, Thermometer, User, PlusSquare, FrownIcon } from 'lucide-react';
+import { Droplets, LogOut, Package, Search, Store, Sun, Thermometer, User, PlusSquare, FrownIcon } from 'lucide-react';
 
 import { type SharedData } from '@/types';
 
@@ -58,6 +58,10 @@ export default function Dashboard() {
                     <aside className="dash-card dash-sidebar">
                         <nav className="flex flex-col gap-2" aria-label="Dashboard">
                             {/* TODO: placeholders, point these at real routes */}
+                            <Link href={route('search')} className="dash-nav-btn">
+                                <Search className="h-4 w-4" aria-hidden="true" />
+                                Search
+                            </Link>
                             <Link href={route('profile')} className="dash-nav-btn">
                                 <User className="h-4 w-4" aria-hidden="true" />
                                 Profile

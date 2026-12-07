@@ -1,5 +1,5 @@
 import { Head, Link, router, useForm, usePage } from '@inertiajs/react';
-import { ArrowLeft, LoaderCircle, LogOut, Package, Store, Upload, User } from 'lucide-react';
+import { ArrowLeft, LoaderCircle, LogOut, Package, Search, Store, Upload, User } from 'lucide-react';
 import { FormEventHandler, useState } from 'react';
 
 import InputError from '@/components/input-error';
@@ -87,6 +87,10 @@ export default function BuyerListingDetails({ listing }: { listing: ListingDetai
                 <div className="dash-layout dash-layout-wide">
                     <aside className="dash-card dash-sidebar">
                         <nav className="flex flex-col gap-2" aria-label="Dashboard">
+                            <Link href={route('search')} className="dash-nav-btn">
+                                <Search className="h-4 w-4" aria-hidden="true" />
+                                Search
+                            </Link>
                             <Link href={route('profile')} className="dash-nav-btn">
                                 <User className="h-4 w-4" aria-hidden="true" />
                                 Profile

@@ -1,6 +1,6 @@
 import { Head, Link, router, useForm } from '@inertiajs/react';
 import { FormEventHandler } from 'react';
-import { LogOut, Package, Store, User, PlusSquare, FrownIcon } from 'lucide-react';
+import { LogOut, Package, Search, Store, User, PlusSquare, FrownIcon } from 'lucide-react';
 
 import InputError from '@/components/input-error';
 import { Label } from '@/components/ui/label';
@@ -89,6 +89,10 @@ export default function TripReport() {
                     {/* Side nav */}
                     <aside className="dash-card dash-sidebar">
                         <nav className="flex flex-col gap-2" aria-label="Dashboard">
+                            <Link href={route('search')} className="dash-nav-btn">
+                                <Search className="h-4 w-4" aria-hidden="true" />
+                                Search
+                            </Link>
                             {/* TODO: placeholders, point these at real routes */}
                             <Link href={route('profile')} className="dash-nav-btn">
                                 <User className="h-4 w-4" aria-hidden="true" />

@@ -1,5 +1,5 @@
 import { Head, Link, router, usePage } from '@inertiajs/react';
-import { LogOut, Package, ShoppingCart, Store, User, Eye, PlusSquare, FrownIcon } from 'lucide-react';
+import { LogOut, Package, Search, ShoppingCart, Store, User, Eye, PlusSquare, FrownIcon } from 'lucide-react';
 
 import { type SharedData } from '@/types';
 
@@ -60,6 +60,10 @@ export default function Market({ listings = [] }: { listings?: Listing[] }) {
                     <aside className="dash-card dash-sidebar">
                         <nav className="flex flex-col gap-2" aria-label="Dashboard">
                             {/* TODO: placeholders, point these at real routes */}
+                            <Link href={route('search')} className="dash-nav-btn">
+                                <Search className="h-4 w-4" aria-hidden="true" />
+                                Search
+                            </Link>
                             <Link href={route('profile')} className="dash-nav-btn">
                                 <User className="h-4 w-4" aria-hidden="true" />
                                 Profile

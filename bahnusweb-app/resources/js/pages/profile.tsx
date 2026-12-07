@@ -1,7 +1,6 @@
 import { Head, Link, router, useForm, usePage } from '@inertiajs/react';
 import { FormEventHandler } from 'react';
-import { AlertCircle, LoaderCircle, LogOut, Package, Store, User, PlusSquare, FrownIcon } from 'lucide-react';
-
+import { AlertCircle, LoaderCircle, LogOut, Package, Search, Store, User, PlusSquare, FrownIcon } from 'lucide-react';
 import InputError from '@/components/input-error';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -61,6 +60,10 @@ export default function Profile() {
                     <aside className="dash-card dash-sidebar">
                         <nav className="flex flex-col gap-2" aria-label="Dashboard">
                             {/* TODO: placeholders, point these at real routes */}
+                            <Link href={route('search')} className="dash-nav-btn">
+                                <Search className="h-4 w-4" aria-hidden="true" />
+                                Search
+                            </Link>
                             <Link href="#" className="dash-nav-btn dash-nav-btn-active">
                                 <User className="h-4 w-4" aria-hidden="true" />
                                 Profile

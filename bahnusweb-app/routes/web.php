@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\SellController;
 use App\Http\Controllers\BuyController;
+use App\Http\Controllers\SearchController;
 use App\Http\Controllers\LoginController;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
@@ -15,6 +16,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('dashboard', function () {
         return Inertia::render('dashboard');
     })->name('dashboard');
+        Route::get('search', [SearchController::class, 'index'])->name('search');
 
     Route::get('create-listing', function () {
         return Inertia::render('seller/create_listing');
