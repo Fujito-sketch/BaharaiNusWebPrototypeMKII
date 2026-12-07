@@ -30,10 +30,16 @@ class RegisteredUserController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
-        $request->validate([
+               $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|lowercase|email|max:255|unique:'.User::class,
+            'phonenumber' => ['required', 'string', 'max:255', 'unique:users,no_telp'],
+            'role' => ['required', 'in:nelayan,pembeli'],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
+        ], [
+            'email.unique' => 'Email ini sudah terdaftar. Silakan gunakan email lain atau langsung Log In.',
+            'phonenumber.unique' => 'Nomor telepon ini sudah terdaftar. Silakan gunakan nomor telepon lain.',
+            'password.confirmed' => 'Konfirmasi password tidak cocok dengan password.',
         ]);
 
         $user = User::create([

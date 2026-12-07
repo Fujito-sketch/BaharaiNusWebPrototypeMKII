@@ -1,5 +1,5 @@
 import { Head, useForm } from '@inertiajs/react';
-import { LoaderCircle } from 'lucide-react';
+import { AlertCircle, LoaderCircle } from 'lucide-react';
 import { FormEventHandler } from 'react';
 
 import InputError from '@/components/input-error';
@@ -27,6 +27,7 @@ export default function Login({ status, canResetPassword }: LoginProps) {
         password: '',
         remember: false,
     });
+    const errorMessages = Object.values(errors).filter(Boolean);
 
     const submit: FormEventHandler = (e) => {
         e.preventDefault();
@@ -55,6 +56,23 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                         <p className="auth-subtitle">Masuk dan lanjutkan perjalananmu bersama komunitas bahari.</p>
                     </div>
 
+                    {errorMessages.length > 0 && (
+                        <div
+                            role="alert"
+                            className="mt-5 flex items-start gap-3 rounded-xl border border-red-300/60 bg-red-500/20 px-4 py-3 text-sm text-red-100"
+                        >
+                            <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-200" aria-hidden="true" />
+                            <div>
+                                <p className="font-semibold text-white">Login Gagal</p>
+                                <ul className="mt-1 list-disc space-y-0.5 pl-4">
+                                    {errorMessages.map((msg, idx) => (
+                                        <li key={idx}>{msg}</li>
+                                    ))}
+                                </ul>
+                            </div>
+                        </div>
+                    )}
+
                     <form className="flex flex-col gap-6" onSubmit={submit}>
                         <div className="grid gap-6">
                             <div className="grid gap-2">
@@ -71,7 +89,7 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                                     placeholder="email@example.com"
                                     className="glass-input"
                                 />
-                                <InputError message={errors.email} />
+                                <InputError message={errors.email} className="auth-error" />
                             </div>
 
                             <div className="grid gap-2">
@@ -94,7 +112,7 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                                     placeholder="Password"
                                     className="glass-input"
                                 />
-                                <InputError message={errors.password} />
+                                <InputError message={errors.password} className="auth-error" />
                             </div>
 
                             <div className="flex items-center space-x-3">

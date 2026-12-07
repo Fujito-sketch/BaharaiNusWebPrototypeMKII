@@ -1,6 +1,6 @@
 import { Head, Link, router, useForm, usePage } from '@inertiajs/react';
 import { FormEventHandler } from 'react';
-import { LoaderCircle, LogOut, Package, Store, User, PlusSquare, FrownIcon } from 'lucide-react';
+import { AlertCircle, LoaderCircle, LogOut, Package, Store, User, PlusSquare, FrownIcon } from 'lucide-react';
 
 import InputError from '@/components/input-error';
 import { Input } from '@/components/ui/input';
@@ -36,6 +36,7 @@ export default function Profile() {
         email: user.email ?? '',
         no_telp: user.no_telp ?? '',
     });
+    const errorMessages = Object.values(errors).filter(Boolean);
 
     const submit: FormEventHandler = (e) => {
         e.preventDefault();
@@ -109,7 +110,22 @@ export default function Profile() {
                             <h1 id="profile-heading" className="dash-section-title">
                                 My Profile
                             </h1>
-
+                            {errorMessages.length > 0 && (
+                                <div
+                                    role="alert"
+                                    className="mt-4 flex items-start gap-3 rounded-xl border border-red-300/60 bg-red-500/20 px-4 py-3 text-sm text-red-100"
+                                >
+                                    <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-200" aria-hidden="true" />
+                                    <div>
+                                        <p className="font-semibold text-white">Gagal Menyimpan Perubahan</p>
+                                        <ul className="mt-1 list-disc space-y-0.5 pl-4">
+                                            {errorMessages.map((msg, idx) => (
+                                                <li key={idx}>{msg}</li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                </div>
+                            )}
                             <form className="profile-form" onSubmit={submit}>
                                 <div className="profile-grid">
                                     {/* Editable */}
