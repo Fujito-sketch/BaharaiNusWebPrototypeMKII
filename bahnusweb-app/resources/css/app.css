@@ -1539,3 +1539,39 @@
 body:has(dialog.landing-modal[open]) {
     overflow: hidden;
 }
+
+/* ==========================================================
+   Extras for forgot-password / reset-password (Bahari Nusantara)
+   Append to resources/css/app.css, after register-additions.css.
+   Everything else is reused from register-additions.css:
+   .auth-bg, .auth-logo, .auth-glass-card, .auth-title, .auth-subtitle,
+   .auth-label, .glass-input, .auth-error, .btn-journey,
+   .auth-footer-text, .auth-link
+   ========================================================== */
+
+/* Success message shown after the reset link is emailed */
+.auth-status {
+    margin-top: 1.25rem;
+    padding: 0.65rem 1rem;
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #bbf7d0;
+    background: rgba(34, 197, 94, 0.15);
+    border: 1px solid rgba(187, 247, 208, 0.35);
+    border-radius: 0.75rem;
+}
+
+/* Locked look for the read-only email on the reset page
+   (same rule as profile-additions.css; harmless if both are present) */
+.glass-input[readonly] {
+    color: rgba(255, 255, 255, 0.75);
+    background-color: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.15);
+    cursor: default;
+}
+
+.glass-input[readonly]:focus-visible {
+    background-color: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.4);
+}

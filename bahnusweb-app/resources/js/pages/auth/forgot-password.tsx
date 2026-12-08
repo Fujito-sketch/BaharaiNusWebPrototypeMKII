@@ -1,14 +1,11 @@
-// Components
 import { Head, useForm } from '@inertiajs/react';
 import { LoaderCircle } from 'lucide-react';
 import { FormEventHandler } from 'react';
 
 import InputError from '@/components/input-error';
 import TextLink from '@/components/text-link';
-import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import AuthLayout from '@/layouts/auth-layout';
 
 export default function ForgotPassword({ status }: { status?: string }) {
     const { data, setData, post, processing, errors } = useForm({
@@ -22,42 +19,67 @@ export default function ForgotPassword({ status }: { status?: string }) {
     };
 
     return (
-        <AuthLayout title="Forgot password" description="Enter your email to receive a password reset link">
-            <Head title="Forgot password" />
+        <>
+            <Head title="Forgot password">
+                <link rel="preconnect" href="https://fonts.googleapis.com" />
+                <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+                <link
+                    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Poppins:wght@600;700&display=swap"
+                    rel="stylesheet"
+                />
+            </Head>
 
-            {status && <div className="mb-4 text-center text-sm font-medium text-green-600">{status}</div>}
+            <div className="auth-bg">
+                <img src="/images/logo.png" alt="Bahari Nusantara" className="auth-logo" />
 
-            <div className="space-y-6">
-                <form onSubmit={submit}>
-                    <div className="grid gap-2">
-                        <Label htmlFor="email">Email address</Label>
-                        <Input
-                            id="email"
-                            type="email"
-                            name="email"
-                            autoComplete="off"
-                            value={data.email}
-                            autoFocus
-                            onChange={(e) => setData('email', e.target.value)}
-                            placeholder="email@example.com"
-                        />
-
-                        <InputError message={errors.email} />
+                <div className="auth-glass-card">
+                    <div className="text-center">
+                        <h1 className="auth-title">Forgot Password</h1>
+                        <p className="auth-subtitle">Enter your email to receive a password reset link</p>
                     </div>
 
-                    <div className="my-6 flex items-center justify-start">
-                        <Button className="w-full" disabled={processing}>
+                    {status && (
+                        <div className="auth-status" role="status">
+                            {status}
+                        </div>
+                    )}
+
+                    <form className="mt-8 flex flex-col gap-6" onSubmit={submit}>
+                        <div className="grid gap-1.5">
+                            <Label htmlFor="email" className="auth-label">
+                                Email Address
+                            </Label>
+                            <Input
+                                id="email"
+                                type="email"
+                                name="email"
+                                required
+                                autoFocus
+                                tabIndex={1}
+                                autoComplete="off"
+                                value={data.email}
+                                onChange={(e) => setData('email', e.target.value)}
+                                disabled={processing}
+                                placeholder="email@example.com"
+                                className="glass-input"
+                            />
+                            <InputError message={errors.email} className="auth-error" />
+                        </div>
+
+                        <button type="submit" className="btn-journey" tabIndex={2} disabled={processing}>
                             {processing && <LoaderCircle className="h-4 w-4 animate-spin" />}
-                            Email password reset link
-                        </Button>
-                    </div>
-                </form>
+                            Email Password Reset Link
+                        </button>
 
-                <div className="text-muted-foreground space-x-1 text-center text-sm">
-                    <span>Or, return to</span>
-                    <TextLink href={route('login')}>log in</TextLink>
+                        <p className="auth-footer-text">
+                            Or, return to{' '}
+                            <TextLink href={route('login')} tabIndex={3} className="auth-link">
+                                log in
+                            </TextLink>
+                        </p>
+                    </form>
                 </div>
             </div>
-        </AuthLayout>
+        </>
     );
 }
