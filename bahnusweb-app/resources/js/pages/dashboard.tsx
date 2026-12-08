@@ -103,10 +103,6 @@ export default function Dashboard({
                     {/* Side nav */}
                     <aside className="dash-card dash-sidebar">
                         <nav className="flex flex-col gap-2" aria-label="Dashboard">
-                            <Link href={route('dashboard')} className="dash-nav-btn dash-nav-btn-active">
-                                <Package className="h-4 w-4" aria-hidden="true" />
-                                Dashboard
-                            </Link>
                             <Link href={route('listings')} className="dash-nav-btn">
                                 <Store className="h-4 w-4" aria-hidden="true" />
                                 Market
@@ -138,6 +134,10 @@ export default function Dashboard({
                             <Link href={route('profile')} className="dash-nav-btn">
                                 <User className="h-4 w-4" aria-hidden="true" />
                                 Profile
+                            </Link>
+                            <Link href={route('dashboard')} className="dash-nav-btn dash-nav-btn-active">
+                                <Package className="h-4 w-4" aria-hidden="true" />
+                                Dashboard
                             </Link>
                         </nav>
 

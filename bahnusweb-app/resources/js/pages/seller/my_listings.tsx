@@ -63,22 +63,17 @@ export default function Market({ listings = [] }: { listings?: Listing[] }) {
                     {/* Side nav */}
                     <aside className="dash-card dash-sidebar">
                         <nav className="flex flex-col gap-2" aria-label="Dashboard">
-                            {/* TODO: placeholders, point these at real routes */}
+                            <Link href={route('listings')} className="dash-nav-btn">
+                                <Store className="h-4 w-4" aria-hidden="true" />
+                                Market
+                            </Link>
                             <Link href={route('search')} className="dash-nav-btn">
                                 <Search className="h-4 w-4" aria-hidden="true" />
                                 Search
                             </Link>
-                            <Link href={route('profile')} className="dash-nav-btn">
-                                <User className="h-4 w-4" aria-hidden="true" />
-                                Profile
-                            </Link>
-                            <Link href={route('listings')} className="dash-nav-btn" aria-current="page">
-                                <Store className="h-4 w-4" aria-hidden="true" />
-                                Market
-                            </Link>
-                            {(auth.user.role == 'nelayan') &&
-                                (<>
-                                    <Link href="#" className="dash-nav-btn dash-nav-btn-active">
+                            {auth.user.role == 'nelayan' && (
+                                <>
+                                    <Link href={route('my_listings')} className="dash-nav-btn dash-nav-btn-active">
                                         <Package className="h-4 w-4" aria-hidden="true" />
                                         My Listings
                                     </Link>
@@ -86,7 +81,7 @@ export default function Market({ listings = [] }: { listings?: Listing[] }) {
                                         <PlusSquare className="h-4 w-4" aria-hidden="true" />
                                         Create Listing
                                     </Link>
-                                    <Link href={route('complaint')} className="dash-nav-btn">
+                                    <Link href={route('complaint')} className="dash-nav-btn ">
                                         <FrownIcon className="h-4 w-4" aria-hidden="true" />
                                         Complaint
                                     </Link>
@@ -95,15 +90,17 @@ export default function Market({ listings = [] }: { listings?: Listing[] }) {
                                         Bantuan & Pelatihan
                                     </Link>
                                 </>
-                                )
-                            }
+                            )}
+                            <Link href={route('profile')} className="dash-nav-btn ">
+                                <User className="h-4 w-4" aria-hidden="true" />
+                                Profile
+                            </Link>
                             <Link href={route('dashboard')} className="dash-nav-btn">
                                 <Package className="h-4 w-4" aria-hidden="true" />
                                 Dashboard
                             </Link>
                         </nav>
 
-                        {/* Same logout behaviour as the starter kit's user menu */}
                         <Link
                             className="dash-nav-btn dash-nav-btn-logout"
                             method="post"

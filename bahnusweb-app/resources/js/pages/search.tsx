@@ -10,6 +10,8 @@ import {
     ShoppingCart,
     Store,
     User,
+    Search,
+    BookOpen
 } from 'lucide-react';
 import { FormEventHandler, useState } from 'react';
 
@@ -105,17 +107,13 @@ export default function SearchPage({ query = '', filter = 'all', users = [], lis
                 <div className="dash-layout dash-layout-wide">
                     <aside className="dash-card dash-sidebar">
                         <nav className="flex flex-col gap-2" aria-label="Dashboard">
-                            <Link href={route('search')} className="dash-nav-btn dash-nav-btn-active" aria-current="page">
-                                <SearchIcon className="h-4 w-4" aria-hidden="true" />
-                                Search
-                            </Link>
-                            <Link href={route('profile')} className="dash-nav-btn">
-                                <User className="h-4 w-4" aria-hidden="true" />
-                                Profile
-                            </Link>
                             <Link href={route('listings')} className="dash-nav-btn">
                                 <Store className="h-4 w-4" aria-hidden="true" />
                                 Market
+                            </Link>
+                            <Link href={route('search')} className="dash-nav-btn dash-nav-btn-active">
+                                <Search className="h-4 w-4" aria-hidden="true" />
+                                Search
                             </Link>
                             {auth.user.role == 'nelayan' && (
                                 <>
@@ -127,12 +125,20 @@ export default function SearchPage({ query = '', filter = 'all', users = [], lis
                                         <PlusSquare className="h-4 w-4" aria-hidden="true" />
                                         Create Listing
                                     </Link>
-                                    <Link href={route('complaint')} className="dash-nav-btn">
+                                    <Link href={route('complaint')} className="dash-nav-btn ">
                                         <FrownIcon className="h-4 w-4" aria-hidden="true" />
                                         Complaint
                                     </Link>
+                                    <Link href={route('support')} className="dash-nav-btn">
+                                        <BookOpen className="h-4 w-4" aria-hidden="true" />
+                                        Bantuan & Pelatihan
+                                    </Link>
                                 </>
                             )}
+                            <Link href={route('profile')} className="dash-nav-btn ">
+                                <User className="h-4 w-4" aria-hidden="true" />
+                                Profile
+                            </Link>
                             <Link href={route('dashboard')} className="dash-nav-btn">
                                 <Package className="h-4 w-4" aria-hidden="true" />
                                 Dashboard
@@ -184,8 +190,8 @@ export default function SearchPage({ query = '', filter = 'all', users = [], lis
                                         type="button"
                                         onClick={() => handleFilterChange(tab.value)}
                                         className={`rounded-full border px-4 py-1.5 text-sm font-medium transition ${activeFilter === tab.value
-                                                ? 'border-white bg-white text-[#0b4a60]'
-                                                : 'border-white/30 bg-white/10 text-white hover:bg-white/20'
+                                            ? 'border-white bg-white text-[#0b4a60]'
+                                            : 'border-white/30 bg-white/10 text-white hover:bg-white/20'
                                             }`}
                                     >
                                         {tab.label}

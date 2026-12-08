@@ -1,6 +1,6 @@
 import { Head, Link, router, useForm } from '@inertiajs/react';
 import { FormEventHandler } from 'react';
-import { LogOut, Package, Search, Store, User, PlusSquare, FrownIcon } from 'lucide-react';
+import { LogOut, Package, Search, Store, User, PlusSquare, FrownIcon, BookOpen } from 'lucide-react';
 import InputError from '@/components/input-error';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -56,30 +56,37 @@ export default function CreateListing() {
                     {/* Side nav */}
                     <aside className="dash-card dash-sidebar">
                         <nav className="flex flex-col gap-2" aria-label="Dashboard">
-                            {/* TODO: placeholders, point these at real routes */}
-                            <Link href={route('search')} className="dash-nav-btn">
-                                <Search className="h-4 w-4" aria-hidden="true" />
-                                Search
-                            </Link>
-                            <Link href={route('profile')} className="dash-nav-btn">
-                                <User className="h-4 w-4" aria-hidden="true" />
-                                Profile
-                            </Link>
                             <Link href={route('listings')} className="dash-nav-btn">
                                 <Store className="h-4 w-4" aria-hidden="true" />
                                 Market
                             </Link>
-                            <Link href={route('my_listings')} className="dash-nav-btn">
-                                <Package className="h-4 w-4" aria-hidden="true" />
-                                My Listings
+                            <Link href={route('search')} className="dash-nav-btn">
+                                <Search className="h-4 w-4" aria-hidden="true" />
+                                Search
                             </Link>
-                            <Link href="#" className="dash-nav-btn dash-nav-btn-active">
-                                <PlusSquare className="h-4 w-4" aria-hidden="true" />
-                                Create Listing
-                            </Link>
-                            <Link href={route('complaint')} className="dash-nav-btn">
-                                <FrownIcon className="h-4 w-4" aria-hidden="true" />
-                                Complaint
+                            {auth.user.role == 'nelayan' && (
+                                <>
+                                    <Link href={route('my_listings')} className="dash-nav-btn">
+                                        <Package className="h-4 w-4" aria-hidden="true" />
+                                        My Listings
+                                    </Link>
+                                    <Link href={route('createlist')} className="dash-nav-btn dash-nav-btn-active">
+                                        <PlusSquare className="h-4 w-4" aria-hidden="true" />
+                                        Create Listing
+                                    </Link>
+                                    <Link href={route('complaint')} className="dash-nav-btn ">
+                                        <FrownIcon className="h-4 w-4" aria-hidden="true" />
+                                        Complaint
+                                    </Link>
+                                    <Link href={route('support')} className="dash-nav-btn">
+                                        <BookOpen className="h-4 w-4" aria-hidden="true" />
+                                        Bantuan & Pelatihan
+                                    </Link>
+                                </>
+                            )}
+                            <Link href={route('profile')} className="dash-nav-btn ">
+                                <User className="h-4 w-4" aria-hidden="true" />
+                                Profile
                             </Link>
                             <Link href={route('dashboard')} className="dash-nav-btn">
                                 <Package className="h-4 w-4" aria-hidden="true" />
@@ -98,7 +105,6 @@ export default function CreateListing() {
                             Log Out
                         </Link>
                     </aside>
-
                     {/* Listing form */}
                     <main className="dash-main">
                         <section className="dash-card dash-section" aria-labelledby="listing-heading">

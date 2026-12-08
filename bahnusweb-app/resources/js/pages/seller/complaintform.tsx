@@ -1,10 +1,11 @@
-import { Head, Link, router, useForm } from '@inertiajs/react';
+import { Head, Link, router, useForm, usePage } from '@inertiajs/react';
 import { FormEventHandler } from 'react';
-import { LogOut, Package, Search, Store, User, PlusSquare, FrownIcon } from 'lucide-react';
+import { LogOut, Package, Search, Store, User, PlusSquare, FrownIcon, BookOpen } from 'lucide-react';
 
 import InputError from '@/components/input-error';
 import { Label } from '@/components/ui/label';
 
+import { type SharedData } from '@/types';
 // Radio values go 0..100 in this step. Set to 1 for every value (101 options per field).
 const POINT_STEP = 10;
 const POINT_VALUES = Array.from({ length: 100 / POINT_STEP + 1 }, (_, i) => i * POINT_STEP);
@@ -27,6 +28,7 @@ type PointRadioGroupProps = {
 };
 
 function PointRadioGroup({ name, label, value, onChange, error }: PointRadioGroupProps) {
+
     return (
         <fieldset className="point-group">
             <legend className="auth-label point-legend">
@@ -74,6 +76,9 @@ export default function TripReport() {
         });
     };
 
+
+    const { auth } = usePage<SharedData>().props;
+
     return (
         <>
             <Head title="Trip Report">
@@ -90,30 +95,37 @@ export default function TripReport() {
                     {/* Side nav */}
                     <aside className="dash-card dash-sidebar">
                         <nav className="flex flex-col gap-2" aria-label="Dashboard">
-                            <Link href={route('search')} className="dash-nav-btn">
-                                <Search className="h-4 w-4" aria-hidden="true" />
-                                Search
-                            </Link>
-                            {/* TODO: placeholders, point these at real routes */}
-                            <Link href={route('profile')} className="dash-nav-btn">
-                                <User className="h-4 w-4" aria-hidden="true" />
-                                Profile
-                            </Link>
                             <Link href={route('listings')} className="dash-nav-btn">
                                 <Store className="h-4 w-4" aria-hidden="true" />
                                 Market
                             </Link>
-                            <Link href={route('my_listings')} className="dash-nav-btn">
-                                <Package className="h-4 w-4" aria-hidden="true" />
-                                My Listings
+                            <Link href={route('search')} className="dash-nav-btn">
+                                <Search className="h-4 w-4" aria-hidden="true" />
+                                Search
                             </Link>
-                            <Link href={route('createlist')} className="dash-nav-btn">
-                                <PlusSquare className="h-4 w-4" aria-hidden="true" />
-                                Create Listing
-                            </Link>
-                            <Link href={route('complaint')} className="dash-nav-btn dash-nav-btn-active">
-                                <FrownIcon className="h-4 w-4" aria-hidden="true" />
-                                Complaint
+                            {auth.user.role == 'nelayan' && (
+                                <>
+                                    <Link href={route('my_listings')} className="dash-nav-btn">
+                                        <Package className="h-4 w-4" aria-hidden="true" />
+                                        My Listings
+                                    </Link>
+                                    <Link href={route('createlist')} className="dash-nav-btn">
+                                        <PlusSquare className="h-4 w-4" aria-hidden="true" />
+                                        Create Listing
+                                    </Link>
+                                    <Link href={route('complaint')} className="dash-nav-btn dash-nav-btn-active">
+                                        <FrownIcon className="h-4 w-4" aria-hidden="true" />
+                                        Complaint
+                                    </Link>
+                                    <Link href={route('support')} className="dash-nav-btn">
+                                        <BookOpen className="h-4 w-4" aria-hidden="true" />
+                                        Bantuan & Pelatihan
+                                    </Link>
+                                </>
+                            )}
+                            <Link href={route('profile')} className="dash-nav-btn ">
+                                <User className="h-4 w-4" aria-hidden="true" />
+                                Profile
                             </Link>
                             <Link href={route('dashboard')} className="dash-nav-btn">
                                 <Package className="h-4 w-4" aria-hidden="true" />

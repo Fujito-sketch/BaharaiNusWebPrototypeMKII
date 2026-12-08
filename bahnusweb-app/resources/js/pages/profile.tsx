@@ -1,6 +1,6 @@
 import { Head, Link, router, useForm, usePage } from '@inertiajs/react';
 import { FormEventHandler } from 'react';
-import { AlertCircle, LoaderCircle, LogOut, Package, Search, Store, User, PlusSquare, FrownIcon } from 'lucide-react';
+import { AlertCircle, LoaderCircle, LogOut, Package, Search, Store, User, PlusSquare, FrownIcon, BookOpen } from 'lucide-react';
 import InputError from '@/components/input-error';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -59,21 +59,16 @@ export default function Profile() {
                     {/* Side nav */}
                     <aside className="dash-card dash-sidebar">
                         <nav className="flex flex-col gap-2" aria-label="Dashboard">
-                            {/* TODO: placeholders, point these at real routes */}
-                            <Link href={route('search')} className="dash-nav-btn">
-                                <Search className="h-4 w-4" aria-hidden="true" />
-                                Search
-                            </Link>
-                            <Link href="#" className="dash-nav-btn dash-nav-btn-active">
-                                <User className="h-4 w-4" aria-hidden="true" />
-                                Profile
-                            </Link>
                             <Link href={route('listings')} className="dash-nav-btn">
                                 <Store className="h-4 w-4" aria-hidden="true" />
                                 Market
                             </Link>
-                            {(auth.user.role == 'nelayan') &&
-                                (<>
+                            <Link href={route('search')} className="dash-nav-btn">
+                                <Search className="h-4 w-4" aria-hidden="true" />
+                                Search
+                            </Link>
+                            {auth.user.role == 'nelayan' && (
+                                <>
                                     <Link href={route('my_listings')} className="dash-nav-btn">
                                         <Package className="h-4 w-4" aria-hidden="true" />
                                         My Listings
@@ -86,9 +81,16 @@ export default function Profile() {
                                         <FrownIcon className="h-4 w-4" aria-hidden="true" />
                                         Complaint
                                     </Link>
+                                    <Link href={route('support')} className="dash-nav-btn">
+                                        <BookOpen className="h-4 w-4" aria-hidden="true" />
+                                        Bantuan & Pelatihan
+                                    </Link>
                                 </>
-                                )
-                            }
+                            )}
+                            <Link href={route('profile')} className="dash-nav-btn dash-nav-btn-active">
+                                <User className="h-4 w-4" aria-hidden="true" />
+                                Profile
+                            </Link>
                             <Link href={route('dashboard')} className="dash-nav-btn">
                                 <Package className="h-4 w-4" aria-hidden="true" />
                                 Dashboard

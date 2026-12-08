@@ -12,9 +12,7 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
-Route::get('/', function () {
-    return Inertia::render('welcome');
-})->name('home');
+Route::get('/', [DashboardController::class, 'viewLandingPage'])->name('home');
 Route::get('about', [AboutController::class, 'index'])->name('about');
 Route::get('about/{id}', [AboutController::class, 'show'])->name('about.show');
 Route::middleware(['auth'])->group(function () {

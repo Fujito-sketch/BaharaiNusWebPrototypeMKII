@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Complaint;
 use App\Models\Listing;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -11,6 +12,53 @@ use Throwable;
 
 class DashboardController extends Controller
 {
+    public function viewLandingPage()
+    {
+        $check = 0;
+
+        $stats = Complaint::selectRaw('
+            COUNT(*) as total,
+            COALESCE(SUM(safety_point), 0) as sp,
+            COALESCE(SUM(health_point), 0) as hp,
+            COALESCE(SUM(fuel_point), 0) as fp,
+            COALESCE(SUM(equipment_point), 0) as ep
+        ')->first();
+
+        if ($stats->total < 1) {
+            $message = "Mari bantu nelayan - nelayan kami!";
+        } else {
+            $issues = [];
+
+            if ($stats->sp < 50) {
+                $issues[] = "Keselamatan";
+                $check++;
+            }
+            if ($stats->hp < 50) {
+                $issues[] = "Kesehatan";
+                $check++;
+            }
+            if ($stats->fp < 50) {
+                $issues[] = "BBM";
+                $check++;
+            }
+            if ($stats->ep < 50) {
+                $issues[] = "perlengkapan";
+                $check++;
+            }
+
+            $message = "Nelayan di Pantai Kecamatan Paciran mengalami krisis " . implode(", ", $issues);
+        }
+
+        if(!$check){
+            $message = "Mari bantu nelayan - nelayan kami!";
+        }
+
+        return Inertia::render("welcome", [
+            "message" => $message,
+        ]);
+    }
+
+
     public function index(Request $request)
     {
         $user = $request->user();
