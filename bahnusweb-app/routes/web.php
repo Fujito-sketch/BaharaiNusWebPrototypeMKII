@@ -6,6 +6,8 @@ use App\Http\Controllers\SearchController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\AboutController;
+use App\Http\Controllers\SupportController;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -13,12 +15,15 @@ use Inertia\Inertia;
 Route::get('/', function () {
     return Inertia::render('welcome');
 })->name('home');
-
+Route::get('about', [AboutController::class, 'index'])->name('about');
+Route::get('about/{id}', [AboutController::class, 'show'])->name('about.show');
 Route::middleware(['auth'])->group(function () {
        Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
         Route::get('search', [SearchController::class, 'index'])->name('search');
 
-    Route::get('create-listing', function () {
+       Route::get('create-listing', function () {
+        abort_unless(auth()->user()?->role === 'nelayan', 403, 'Halaman ini khusus untuk Nelayan.');
+
         return Inertia::render('seller/create_listing');
     })->name('new_listing');
 
@@ -36,14 +41,21 @@ Route::middleware(['auth'])->group(function () {
         return Inertia::render('profile');
     })->name('profile');
 
-    Route::get('createlisting', function () {
+       Route::get('createlisting', function () {
+        abort_unless(auth()->user()?->role === 'nelayan', 403, 'Halaman ini khusus untuk Nelayan.');
+
         return Inertia::render('seller/create_listing');
     })->name('createlist');
 
     Route::get('complaint', function () {
+        abort_unless(auth()->user()?->role === 'nelayan', 403, 'Halaman ini khusus untuk Nelayan.');
+
         return Inertia::render('seller/complaintform');
     })->name('complaint');
 
+        Route::post('complaint', [SellController::class, 'submitComplaint'])->name('complaint.store');
+    Route::get('bantuan', [SupportController::class, 'index'])->name('support');
+    Route::post('bantuan/trainings/{id}/book', [SupportController::class, 'bookTraining'])->name('support.book');
     Route::post('createlist', [SellController::class, 'createListing'])->name('newlist');
 
     Route::post('submit_complaint/{id}', [SellController::class, 'submitComplaint'])->name('submit_complaint');
