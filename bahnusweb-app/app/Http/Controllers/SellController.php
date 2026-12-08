@@ -107,7 +107,7 @@ class SellController extends Controller
         );
     }
 
-    public function submitComplaint(Request $request)
+       public function submitComplaint(Request $request)
     {
         $this->ensureNelayan();
 
