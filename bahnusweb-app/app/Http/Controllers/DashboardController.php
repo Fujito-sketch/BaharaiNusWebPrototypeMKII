@@ -29,19 +29,19 @@ class DashboardController extends Controller
         } else {
             $issues = [];
 
-            if ($stats->sp < 50) {
+            if ($stats->sp < (50*$stats->total)) {
                 $issues[] = "Keselamatan";
                 $check++;
             }
-            if ($stats->hp < 50) {
+            if ($stats->hp < (50*$stats->total)) {
                 $issues[] = "Kesehatan";
                 $check++;
             }
-            if ($stats->fp < 50) {
+            if ($stats->fp < (50*$stats->total)) {
                 $issues[] = "BBM";
                 $check++;
             }
-            if ($stats->ep < 50) {
+            if ($stats->ep < (50*$stats->total)) {
                 $issues[] = "perlengkapan";
                 $check++;
             }
