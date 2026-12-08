@@ -156,101 +156,205 @@ export default function UpdateListingDetails({ listing }: { listing: ListingDeta
                                     Kembali ke Market
                                 </Link>
                             </div>
-
-                            <div className="grid gap-3 text-sm text-white/90">
-                                <Label htmlFor="title" className="auth-label">
-                                    Judul Listing :
-                                </Label>
-                                <Input
-                                    id="title"
-                                    type="text"
-                                    required
-                                    value={data.title}
-                                    onChange={(e) => setData('title', e.target.value)}
-                                    placeholder="Jual Ikan Salmon Murah"
-                                    className="glass-input"
-                                />
-                                <Label htmlFor="jenis_ikan" className="auth-label">
-                                    Jenis Ikan
-                                </Label>
-                                <Input
-                                    id="jenis_ikan"
-                                    type="text"
-                                    required
-                                    value={data.fish_type}
-                                    onChange={(e) => setData('fish_type', e.target.value)}
-                                    placeholder="e.g. Fresh tuna from Pelabuhan Ratu"
-                                    className="glass-input"
-                                />
-                                <Label htmlFor="berat" className="auth-label">
-                                    Berat :
-                                </Label>
-                                <Input
-                                    id="berat"
-                                    type="number"
-                                    required
-                                    value={data.weight}
-                                    onChange={(e) => setData('weight', e.target.valueAsNumber)}
-                                    placeholder="22"
-                                    className="glass-input"
-                                />
-                                <Label htmlFor="price" className="auth-label">
-                                    harga Per KG :
-                                </Label>
-                                <Input
-                                    id="price"
-                                    type="number"
-                                    required
-                                    value={data.price_per_kg}
-                                    onChange={(e) => setData('price_per_kg', e.target.valueAsNumber)}
-                                    placeholder="40.000"
-                                    className="glass-input"
-                                />
-                                <Label htmlFor="total" className="auth-label">
-                                    Harga Total :
-                                </Label>
-                                <Input
-                                    id="total"
-                                    type="text"
-                                    required
-                                    disabled
-                                    value={estimatedTotal}
-                                    placeholder="22"
-                                    className="glass-input"
-                                />
-                                <Label htmlFor="lok" className="auth-label">
-                                    Lokasi Pengambilan :
-                                </Label>
-                                <Input
-                                    id="lok"
-                                    type="text"
-                                    required
-                                    value={data.location_name}
-                                    onChange={(e) => setData('location_name', e.target.value)}
-                                    placeholder="22"
-                                    className="glass-input"
-                                />
-                                <Input
-                                    id="berat"
-                                    type="text"
-                                    required
-                                    value={data.location_link}
-                                    onChange={(e) => setData('location_link', e.target.value)}
-                                    placeholder="22"
-                                    className="glass-input"
-                                />
-                                <Label htmlFor="status" className="auth-label">
-                                    Status Pembayaran :
-                                </Label>
-                                <Input
-                                    id="status"
-                                    type="text"
-                                    disabled
-                                    value={data.payment_status}
-                                    placeholder="22"
-                                    className="glass-input"
-                                />
-                            </div>
+                            {(listing.proof_filepath != null) && (
+                                <div className="grid gap-3 text-sm text-white/90">
+                                    <Label htmlFor="title" className="auth-label">
+                                        Judul Listing :
+                                    </Label>
+                                    <Input
+                                        id="title"
+                                        type="text"
+                                        required
+                                        value={data.title}
+                                        disabled
+                                        onChange={(e) => setData('title', e.target.value)}
+                                        placeholder="Jual Ikan Salmon Murah"
+                                        className="glass-input"
+                                    />
+                                    <Label htmlFor="jenis_ikan" className="auth-label">
+                                        Jenis Ikan
+                                    </Label>
+                                    <Input
+                                        id="jenis_ikan"
+                                        type="text"
+                                        required
+                                        value={data.fish_type}
+                                        disabled
+                                        onChange={(e) => setData('fish_type', e.target.value)}
+                                        placeholder="e.g. Fresh tuna from Pelabuhan Ratu"
+                                        className="glass-input"
+                                    />
+                                    <Label htmlFor="berat" className="auth-label">
+                                        Berat :
+                                    </Label>
+                                    <Input
+                                        id="berat"
+                                        type="number"
+                                        required
+                                        value={data.weight}
+                                        disabled
+                                        onChange={(e) => setData('weight', e.target.valueAsNumber)}
+                                        placeholder="22"
+                                        className="glass-input"
+                                    />
+                                    <Label htmlFor="price" className="auth-label">
+                                        harga Per KG :
+                                    </Label>
+                                    <Input
+                                        id="price"
+                                        type="number"
+                                        required
+                                        value={data.price_per_kg}
+                                        disabled
+                                        onChange={(e) => setData('price_per_kg', e.target.valueAsNumber)}
+                                        placeholder="40.000"
+                                        className="glass-input"
+                                    />
+                                    <Label htmlFor="total" className="auth-label">
+                                        Harga Total :
+                                    </Label>
+                                    <Input
+                                        id="total"
+                                        type="text"
+                                        required
+                                        disabled
+                                        value={estimatedTotal}
+                                        placeholder="22"
+                                        className="glass-input"
+                                    />
+                                    <Label htmlFor="lok" className="auth-label">
+                                        Lokasi Pengambilan :
+                                    </Label>
+                                    <Input
+                                        id="lok"
+                                        type="text"
+                                        required
+                                        value={data.location_name}
+                                        disabled
+                                        onChange={(e) => setData('location_name', e.target.value)}
+                                        placeholder="22"
+                                        className="glass-input"
+                                    />
+                                    <Input
+                                        id="berat"
+                                        type="text"
+                                        required
+                                        value={data.location_link}
+                                        disabled
+                                        onChange={(e) => setData('location_link', e.target.value)}
+                                        placeholder="22"
+                                        className="glass-input"
+                                    />
+                                    <Label htmlFor="status" className="auth-label">
+                                        Status Pembayaran :
+                                    </Label>
+                                    <Input
+                                        id="status"
+                                        type="text"
+                                        disabled
+                                        value={data.payment_status}
+                                        placeholder="22"
+                                        className="glass-input"
+                                    />
+                                </div>
+                            ) ||
+                                (
+                                    <div className="grid gap-3 text-sm text-white/90">
+                                        <Label htmlFor="title" className="auth-label">
+                                            Judul Listing :
+                                        </Label>
+                                        <Input
+                                            id="title"
+                                            type="text"
+                                            required
+                                            value={data.title}
+                                            onChange={(e) => setData('title', e.target.value)}
+                                            placeholder="Jual Ikan Salmon Murah"
+                                            className="glass-input"
+                                        />
+                                        <Label htmlFor="jenis_ikan" className="auth-label">
+                                            Jenis Ikan
+                                        </Label>
+                                        <Input
+                                            id="jenis_ikan"
+                                            type="text"
+                                            required
+                                            value={data.fish_type}
+                                            onChange={(e) => setData('fish_type', e.target.value)}
+                                            placeholder="e.g. Fresh tuna from Pelabuhan Ratu"
+                                            className="glass-input"
+                                        />
+                                        <Label htmlFor="berat" className="auth-label">
+                                            Berat :
+                                        </Label>
+                                        <Input
+                                            id="berat"
+                                            type="number"
+                                            required
+                                            value={data.weight}
+                                            onChange={(e) => setData('weight', e.target.valueAsNumber)}
+                                            placeholder="22"
+                                            className="glass-input"
+                                        />
+                                        <Label htmlFor="price" className="auth-label">
+                                            harga Per KG :
+                                        </Label>
+                                        <Input
+                                            id="price"
+                                            type="number"
+                                            required
+                                            value={data.price_per_kg}
+                                            onChange={(e) => setData('price_per_kg', e.target.valueAsNumber)}
+                                            placeholder="40.000"
+                                            className="glass-input"
+                                        />
+                                        <Label htmlFor="total" className="auth-label">
+                                            Harga Total :
+                                        </Label>
+                                        <Input
+                                            id="total"
+                                            type="text"
+                                            required
+                                            disabled
+                                            value={estimatedTotal}
+                                            placeholder="22"
+                                            className="glass-input"
+                                        />
+                                        <Label htmlFor="lok" className="auth-label">
+                                            Lokasi Pengambilan :
+                                        </Label>
+                                        <Input
+                                            id="lok"
+                                            type="text"
+                                            required
+                                            value={data.location_name}
+                                            onChange={(e) => setData('location_name', e.target.value)}
+                                            placeholder="22"
+                                            className="glass-input"
+                                        />
+                                        <Input
+                                            id="berat"
+                                            type="text"
+                                            required
+                                            value={data.location_link}
+                                            onChange={(e) => setData('location_link', e.target.value)}
+                                            placeholder="22"
+                                            className="glass-input"
+                                        />
+                                        <Label htmlFor="status" className="auth-label">
+                                            Status Pembayaran :
+                                        </Label>
+                                        <Input
+                                            id="status"
+                                            type="text"
+                                            disabled
+                                            value={data.payment_status}
+                                            placeholder="22"
+                                            className="glass-input"
+                                        />
+                                    </div>
+                                )
+                            }
 
                             {listing.payment_filepath && (
                                 <div className='gap-3'>
